@@ -56,7 +56,7 @@ window.HerculesBooking = window.HerculesBooking || {};
    */
   window.HerculesBooking.textUsHref = function (lines) {
     var cfg = window.HerculesBooking.config;
-    var tel = (cfg && cfg.phoneTel) || "+17543542008";
+    var tel = (cfg && cfg.phoneTel) || (window.HerculesPhone && window.HerculesPhone.tel) || "+17543542008";
     var text = (lines || []).filter(Boolean).join("\n");
     return "sms:" + tel + "?body=" + encodeURIComponent(text);
   };

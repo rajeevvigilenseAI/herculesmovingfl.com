@@ -58,6 +58,14 @@ window.HerculesBooking.config = {
   ]
 };
 
+// ChatGPT ad visitors get their own number (js/ad-phone.js). The one above
+// stays available for payment instructions, which must never change.
+window.HerculesBooking.config.mainPhoneDisplay = window.HerculesBooking.config.phoneDisplay;
+if (window.HerculesPhone) {
+  window.HerculesBooking.config.phoneDisplay = window.HerculesPhone.display;
+  window.HerculesBooking.config.phoneTel = window.HerculesPhone.tel;
+}
+
 // Remembers where a visitor came from (UTM tags / ad click IDs on the landing
 // URL) for the rest of the visit, so the office email can say which ad or
 // channel produced the lead.

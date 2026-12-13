@@ -1051,6 +1051,11 @@
       (src.fbclid ? "facebook (untagged)" : src.gclid ? "google ads" : "Direct / unknown");
   }
 
+  // Which number this visitor sees (js/ad-phone.js).
+  function phoneShown() {
+    return (window.HerculesPhone && window.HerculesPhone.shown) || "main number";
+  }
+
   // FormSubmit first, then the Web3Forms backup. Resolves once one of them
   // has the lead.
   function deliver(payload) {
@@ -1112,7 +1117,8 @@
     }, extra || {}, {
       "Lead source": leadSource(),
       "Page": location.origin + location.pathname,
-      "Reference": ref
+      "Reference": ref,
+      "Phone number shown": phoneShown()
     });
     return { payload: payload, ref: ref };
   }
@@ -1177,7 +1183,8 @@
       "Notes": $("notes").value.trim() || "N/A",
       "Lead source": source,
       "Page": location.origin + location.pathname,
-      "Reference": ref
+      "Reference": ref,
+      "Phone number shown": phoneShown()
     };
     if (em) payload._replyto = em;
 

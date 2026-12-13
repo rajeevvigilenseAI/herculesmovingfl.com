@@ -23,7 +23,7 @@ window.HerculesBooking = window.HerculesBooking || {};
       return Promise.reject(
         new Error(
           "Online reservations aren't switched on yet. Please call Hercules Movers at " +
-            ((cfg && cfg.phoneDisplay) || "1 (754) 354-2008") +
+            ourPhone(cfg) +
             " to lock in this estimate."
         )
       );
@@ -58,7 +58,7 @@ window.HerculesBooking = window.HerculesBooking || {};
                 console.error("Reservation email was not sent:", (data && data.message) || res.status);
                 throw new Error(
                   "We couldn't send your request just now. Please call Hercules Movers at " +
-                    ((cfg && cfg.phoneDisplay) || "1 (754) 354-2008") +
+                    ourPhone(cfg) +
                     " and we'll reserve this for you."
                 );
               });
@@ -75,7 +75,7 @@ window.HerculesBooking = window.HerculesBooking || {};
           })
           .catch(function (backupErr) {
             console.error("Reservation email was not sent:", err, backupErr);
-            var phone = (cfg && cfg.phoneDisplay) || "1 (754) 354-2008";
+            var phone = ourPhone(cfg);
             var out = new Error(
               err instanceof TypeError
                 ? "We couldn't send your request from this browser. Tap below to text it to us instead, or call Hercules Movers at " + phone + "."
@@ -96,6 +96,12 @@ window.HerculesBooking = window.HerculesBooking || {};
           });
       });
   };
+
+  // The number this visitor sees on the site (js/ad-phone.js).
+  function ourPhone(cfg) {
+    return (cfg && cfg.phoneDisplay) ||
+      (window.HerculesPhone && window.HerculesPhone.display) || "1 (754) 354-2008";
+  }
 
   function buildFallbackResult(payload, quote, reference) {
     return {
@@ -131,7 +137,7 @@ window.HerculesBooking = window.HerculesBooking || {};
    * a customer never receives a form with blanks in it.
    */
   function buildEmailFields(payload, quote, reference, cfg) {
-    var phone = (cfg && cfg.phoneDisplay) || "1 (754) 354-2008";
+    var phone = ourPhone(cfg);
     var office = (cfg && cfg.notifyEmail) || "herculesmoversfl@gmail.com";
     var firstName = trim(payload.firstName);
     var customerPhone = formatPhone(payload.phone);
@@ -160,7 +166,9 @@ window.HerculesBooking = window.HerculesBooking || {};
     if (payload.bookingChoice === "deposit") {
       fields["Your Next Step"] =
         "You chose to book now and secure your date with a $" + ((cfg && cfg.depositAmount) || 50) +
-        " deposit through Square. Your deposit is credited toward your final balance. Rescheduling is free, and cancellation is free up to 24 hours before your move. If checkout didn't open, call us at " + phone + " and we'll send you the link.";
+        " deposit through Square. Your deposit is credited toward your final balance. Rescheduling is free, and cancellation is free up to 24 hours before your move. If checkout didn't open, call us at " +
+        // Deposit help always shows the main number, never the ad number.
+        ((cfg && cfg.mainPhoneDisplay) || "1 (754) 354-2008") + " and we'll send you the link.";
     } else if (payload.bookingChoice === "callback") {
       fields["Your Next Step"] =
         "You asked us to call you before booking. Nothing is booked yet. We'll text you right away to go over your estimate and answer any questions.";
@@ -211,6 +219,9 @@ window.HerculesBooking = window.HerculesBooking || {};
 
     fields["Florida Registration"] =
       "Hercules Local Movers is registered with the State of Florida as a Mover. Registration No. IM150012. Fla. Mover Reg. No. IM150012. A written estimate and contract must be signed and dated by both you and Hercules Movers before any moving services are provided.";
+
+    // Last, so the CRM still reads every earlier line exactly as before.
+    fields["Phone number shown"] = (window.HerculesPhone && window.HerculesPhone.shown) || "main number";
 
     return fields;
   }

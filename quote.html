@@ -13,6 +13,8 @@
 
   gtag('config', 'G-KN18M4EST2');
 </script>
+<!-- Separate phone number for ChatGPT ad visitors -->
+<script src="/js/ad-phone.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>South Florida's Most Trusted Local Movers | Free Quote | Hercules Local Movers</title>
 <meta name="description" content="Licensed South Florida movers serving Miami-Dade, Broward and Palm Beach. No weight minimums, no hidden fees. Get your instant moving estimate.">
@@ -849,7 +851,8 @@ body.lp{margin:0;font-family:'Roboto Condensed','Open Sans',Arial,sans-serif;col
       "Facebook click ID": src.fbclid || "N/A",
       "Google click ID": src.gclid || "N/A",
       "ChatGPT ad click ID": src.oppref || "N/A",
-      "Reference": ref
+      "Reference": ref,
+      "Phone number shown": (window.HerculesPhone && window.HerculesPhone.shown) || "main number"
     };
     if (em) payload._replyto = em;
 
