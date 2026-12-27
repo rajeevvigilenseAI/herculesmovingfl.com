@@ -795,7 +795,7 @@ header.site-header + * {
 
 .sh-logo img {
     width: auto !important;
-    height: 56px !important;
+    height: 62px !important;
     margin: 0 !important;
     padding: 0 !important;
 }
@@ -1098,7 +1098,7 @@ header.site-header.sh-open .sh-burger span:nth-child(3) { top: 22px; transform: 
     .sh-util .sh-wrap { height: 32px; }
     .sh-main .sh-wrap { height: 66px; padding: 0 14px; gap: 10px; }
     .sh-logo { margin-right: auto; }
-    .sh-logo img { height: 48px !important; }
+    .sh-logo img { height: 52px !important; }
     .sh-burger { display: block; }
     .sh-phone span { display: none; }
     .sh-phone { padding: 0; }
