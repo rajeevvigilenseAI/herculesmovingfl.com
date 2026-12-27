@@ -99,8 +99,10 @@ fbq('track','PageView');
       </fieldset>
       <fieldset>
         <legend>Add photos of your rooms <small>Optional</small></legend>
-        <p class="sub hint">Tap a room. One or two wide photos of each is enough, and we list the items for you.</p>
+        <p class="sub hint"><span id="photo-how">Tap a room.</span> One or two wide photos of each is enough, and we list the items for you.</p>
         <div class="tiles" id="rooms"></div>
+        <input type="file" id="take" accept="image/*" capture="environment" hidden>
+        <input type="file" id="choose" accept="image/*" multiple hidden>
         <div class="shots" id="shots"></div>
         <p class="error" id="photo-error" role="alert"></p>
       </fieldset>

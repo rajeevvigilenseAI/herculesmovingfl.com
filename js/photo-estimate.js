@@ -27,6 +27,9 @@
   var shots = []; // { id, room, src, status: waiting | saving | saved | error, error, broken, read }
   var items = [];
   var step = "";
+  // A phone or tablet: a tapped room offers its camera. On a computer it opens the files straight away.
+  var hasCamera = !!window.matchMedia && matchMedia("(pointer: coarse)").matches;
+  var picking = ""; // the room the next photo is for
 
   function $(id) { return document.getElementById(id); }
   function all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -252,18 +255,41 @@
     box.textContent = "";
     rooms().forEach(function (room) {
       var n = shots.filter(function (s) { return s.room === room; }).length;
-      var input = el("input", { type: "file", accept: "image/*", multiple: true, "aria-label": "Add photos of " + room });
-      input.addEventListener("change", function () { addPhotos(room, input.files); });
-      box.appendChild(el("label", {}, [input, el("span", { className: n ? "has" : "" }, [
+      var open = hasCamera && room === picking;
+      var tile = el("button", { type: "button", className: (n ? "has" : "") + (open ? " open" : "") }, [
         el("b", { textContent: ROOM_EMOJI[room] || "🛏️", "aria-hidden": "true" }), room,
         el("small", { textContent: n ? plural(n, "photo") : "Add photos" })
-      ])]));
+      ]);
+      if (hasCamera) tile.setAttribute("aria-expanded", String(open));
+      tile.addEventListener("click", function () { tapRoom(room); });
+      box.appendChild(tile);
     });
+    var at = hasCamera ? rooms().indexOf(picking) : -1;
+    // Right under the tapped room: after the last tile of its row of three.
+    if (at >= 0) box.insertBefore(drawPick(), box.children[at - at % 3 + 3] || null);
     var strip = $("shots");
     strip.textContent = "";
     rooms().forEach(function (room) {
       shots.forEach(function (s) { if (s.room === room) strip.appendChild(drawShot(s)); });
     });
+  }
+
+  function tapRoom(room) {
+    if (!hasCamera) { picking = room; return $("choose").click(); }
+    picking = picking === room ? "" : room;
+    drawRooms();
+    var tile = $("rooms").querySelectorAll("button[aria-expanded]")[rooms().indexOf(room)];
+    if (tile) tile.focus({ preventScroll: true });
+  }
+
+  /** The two ways to add a photo of the tapped room. */
+  function drawPick() {
+    function way(id, text) {
+      var button = el("button", { type: "button", className: "btn" + (id === "take" ? "" : " ghost"), textContent: text, "aria-label": text.replace(/^\S+ /, "") + ", " + picking });
+      button.addEventListener("click", function () { $(id).click(); });
+      return button;
+    }
+    return el("div", { className: "pick" }, [way("take", "📷 Take photo"), way("choose", "🖼️ Choose photos")]);
   }
 
   function drawShot(shot) {
@@ -559,6 +585,13 @@
   panel("contact").addEventListener("submit", function (e) { e.preventDefault(); sendContact(); });
   $("add").addEventListener("submit", function (e) { e.preventDefault(); addItem(); });
   $("sizes").addEventListener("change", drawRooms);
+  if (hasCamera) $("photo-how").textContent = "Tap a room, then take a photo or choose one you have.";
+  ["take", "choose"].forEach(function (id) {
+    $(id).addEventListener("change", function () {
+      addPhotos(picking, this.files);
+      this.value = ""; // so the same photo can be picked again
+    });
+  });
   $("finish").addEventListener("click", finish);
   all("[data-go]").forEach(function (b) {
     b.addEventListener("click", function () { fail(step === "done" || step === "price" ? "items" : step); show(b.getAttribute("data-go")); });
