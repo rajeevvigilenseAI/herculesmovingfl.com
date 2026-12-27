@@ -2674,26 +2674,57 @@ header.site-header.sh-open .sh-burger span:nth-child(3) { top: 22px; transform: 
     color: #c4c9d4;
 }
 
-.hq-photo-link {
+/* the way to /estimate: as loud as the main button, in the site's other colour */
+.hq-photo {
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    margin-top: 12px;
+    padding: 11px 18px 11px 12px;
+    border-radius: 14px;
+    background: linear-gradient(120deg, #0f1c3a, #1f3a72);
+    box-shadow: 0 10px 22px rgba(15, 28, 58, .28);
+    color: #fff !important;
+    font-family: var(--hl-display);
+    line-height: 1.2;
+    text-align: left;
+    text-decoration: none !important;
+}
+
+.hq-photo b,
+.hq-photo strong {
     display: block;
-    margin-top: 4px;
-    padding: 6px 0;
-    color: var(--hl-orange-dark, #b4540a) !important;
-    font-size: 14.5px;
-    font-weight: 700;
-    text-align: center;
-    text-decoration: underline;
+    font-family: var(--hl-display) !important;
+    font-weight: 800;
+}
+
+.hq-photo b { font-size: 21px; }
+.hq-photo strong { margin-top: 2px; color: #ffb866; font-size: 16.5px; }
+
+.hq-photo .fa-camera {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: var(--hl-grad);
+    font-size: 21px;
+}
+
+.hq-photo .fa-arrow-right { font-size: 18px; transition: transform .2s ease; }
+.hq-photo:hover .fa-arrow-right { transform: translateX(4px); }
+.hq-photo:focus-visible { outline: 3px solid rgba(255, 106, 0, .55); outline-offset: 2px; }
+
+/* room for it beside the headline, where the hero has a fixed height */
+@media (min-width: 1200px) {
+    .banner.hero-has-form { height: 612px; }
+    .banner.hero-has-form .hero-quote-card { max-height: 600px; }
 }
 
 @media (max-width: 767px) {
-    .hq-photo-link {
-        margin-top: 12px;
-        padding: 12px 10px;
-        border: 1.5px solid currentColor;
-        border-radius: 10px;
-        font-size: 16px;
-        text-decoration: none;
-    }
+    .hq-photo { gap: 12px; margin-top: 14px; padding: 14px 14px 14px 12px; }
+    .hq-photo strong { font-size: 16px; }
 }
 
 /* --- step 2: arrival windows as chips */

@@ -330,7 +330,7 @@
                             <p class="hq-error" id="hq-error-quote"></p>
                             <button type="submit" class="hq-submit hq-submit-main">Get my free estimate <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
                             <p class="hq-note hq-trust"><span>⭐ 5.0 on Google</span><span>💬 We text you right away</span><span>Free, no obligation</span></p>
-                            <a class="hq-photo-link" id="hq-photo-link" href="/estimate"><span aria-hidden="true">📷</span>&nbsp;Get a PDF estimate from photos</a>
+                            <a class="hq-photo" id="hq-photo-link" href="/estimate"><i class="fas fa-camera" aria-hidden="true"></i><span><b>Take a Few Photos.</b> <strong>Get an Accurate Moving Quote in Minutes.</strong></span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                         </form>
 
                         <!-- Step 2: estimate + date/window -->
@@ -423,7 +423,7 @@
   });
   sync();
 
-  // "Get a PDF estimate from photos" opens /estimate with what is typed here
+  // The photo quote block opens /estimate with what is typed here
   // already filled in. It goes through the tab's own storage, not the link.
   document.getElementById("hq-photo-link").addEventListener("click", function () {
     function val(id) { return document.getElementById(id).value.trim(); }
