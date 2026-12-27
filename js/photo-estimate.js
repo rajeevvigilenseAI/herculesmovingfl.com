@@ -449,6 +449,11 @@
     if (was) pick.value = was;
   }
 
+  /** The mark helps only while it is rare; the line above the list already asks them to check it all. */
+  function doubtful(item) {
+    return item.unsure && items.filter(function (i) { return i.unsure; }).length <= Math.max(2, items.length / 4);
+  }
+
   function drawItem(item) {
     function set(n) { item.qty = String(n); item.unsure = false; item.own = true; drawItems(); }
     var less = el("button", { type: "button", textContent: "−", disabled: count(item) < 2, "aria-label": "One less " + item.item });
@@ -460,7 +465,7 @@
     return el("li", {}, [
       el("span", { className: "emo", textContent: emojiFor(item.item), "aria-hidden": "true" }),
       el("span", { className: "name" }, [item.item,
-        item.unsure ? el("small", { className: "unsure", textContent: "Please check this one" }) : item.handling ? el("small", { textContent: item.handling }) : null]),
+        doubtful(item) ? el("small", { className: "unsure", textContent: "Please check this one" }) : item.handling ? el("small", { textContent: item.handling }) : null]),
       el("span", { className: "qty" }, [less, el("output", { textContent: String(count(item)) }), more]),
       drop
     ]);
