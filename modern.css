@@ -2674,18 +2674,49 @@ header.site-header.sh-open .sh-burger span:nth-child(3) { top: 22px; transform: 
     color: #c4c9d4;
 }
 
-/* the way to /estimate: as loud as the main button, in the site's other colour */
-.hq-photo {
-    display: grid;
-    grid-template-columns: 46px minmax(0, 1fr) auto;
+/* --- the other way to get a price: a box of its own under the form, linked to /estimate */
+.hq-alt-or {
+    display: flex;
     align-items: center;
     gap: 14px;
-    margin-top: 12px;
-    padding: 11px 18px 11px 12px;
-    border-radius: 14px;
-    background: linear-gradient(120deg, #0f1c3a, #1f3a72);
-    box-shadow: 0 10px 22px rgba(15, 28, 58, .28);
-    color: #fff !important;
+    position: relative; /* above the form's shadow, like the box below */
+    z-index: 1;
+    margin: 8px 0 !important;
+}
+
+.hq-alt-or::before,
+.hq-alt-or::after {
+    content: "";
+    flex: 1;
+    height: 1.5px;
+    background: rgba(255, 255, 255, .4);
+}
+
+.hq-alt-or span {
+    padding: 4px 16px;
+    border-radius: 99px;
+    background: #ff8a1f;
+    color: #14213d !important;
+    font-family: var(--hl-display) !important;
+    font-size: 16px !important;
+    font-weight: 800 !important;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.hq-photo {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 50px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    padding: 13px 24px 13px 16px;
+    border: 2px solid #ff8a1f;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, .28);
+    color: #14213d !important;
     font-family: var(--hl-display);
     line-height: 1.2;
     text-align: left;
@@ -2699,31 +2730,38 @@ header.site-header.sh-open .sh-burger span:nth-child(3) { top: 22px; transform: 
     font-weight: 800;
 }
 
-.hq-photo b { font-size: 21px; }
-.hq-photo strong { margin-top: 2px; color: #ffb866; font-size: 16.5px; }
+.hq-photo b { font-size: 22px; }
+.hq-photo strong { margin-top: 2px; color: var(--hl-orange-dark, #b4540a); font-size: 17px; }
 
 .hq-photo .fa-camera {
     display: grid;
     place-items: center;
-    width: 46px;
-    height: 46px;
-    border-radius: 12px;
+    width: 50px;
+    height: 50px;
+    border-radius: 13px;
     background: var(--hl-grad);
-    font-size: 21px;
+    color: #fff;
+    font-size: 23px;
 }
 
-.hq-photo .fa-arrow-right { font-size: 18px; transition: transform .2s ease; }
+.hq-photo .fa-arrow-right { color: var(--hl-orange-dark, #b4540a); font-size: 19px; transition: transform .2s ease; }
 .hq-photo:hover .fa-arrow-right { transform: translateX(4px); }
-.hq-photo:focus-visible { outline: 3px solid rgba(255, 106, 0, .55); outline-offset: 2px; }
+.hq-photo:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 
-/* room for it beside the headline, where the hero has a fixed height */
+/* once they are in the form's next steps, there is no choice to offer any more */
+.hero-quote-card[data-step="2"] + .hq-alt,
+.hero-quote-card[data-step="3"] + .hq-alt,
+.hero-quote-card[data-step="4"] + .hq-alt { display: none; }
+
+/* room for both boxes beside the headline, where the hero has a fixed height */
 @media (min-width: 1200px) {
-    .banner.hero-has-form { height: 612px; }
-    .banner.hero-has-form .hero-quote-card { max-height: 600px; }
+    .banner.hero-has-form { height: 668px; }
 }
 
 @media (max-width: 767px) {
-    .hq-photo { gap: 12px; margin-top: 14px; padding: 14px 14px 14px 12px; }
+    .hq-alt-or { margin: 14px 0 !important; }
+    .hq-photo { gap: 13px; padding: 15px 14px 15px 13px; }
+    .hq-photo b { font-size: 21px; }
     .hq-photo strong { font-size: 16px; }
 }
 
