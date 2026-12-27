@@ -27,6 +27,9 @@ window.HerculesBooking.config = {
   // and records the deposit on that lead. Empty it to fall back to the fixed
   // Square link above.
   crmDepositUrl: "https://hercules-local-movers-platform.vercel.app/pay/deposit",
+  // The CRM. estimate.html gets its prices from here, saves its photos
+  // here and downloads the PDF from here.
+  crmUrl: "https://hercules-local-movers-platform.vercel.app",
   // Card fee the CRM checkout adds on top of the deposit (3.7%).
   crmDepositFeeNote: "A 3.7% card fee is added at checkout.",
   depositAmount: 50,

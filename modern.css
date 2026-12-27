@@ -2674,6 +2674,28 @@ header.site-header.sh-open .sh-burger span:nth-child(3) { top: 22px; transform: 
     color: #c4c9d4;
 }
 
+.hq-photo-link {
+    display: block;
+    margin-top: 4px;
+    padding: 6px 0;
+    color: var(--hl-orange-dark, #b4540a) !important;
+    font-size: 14.5px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: underline;
+}
+
+@media (max-width: 767px) {
+    .hq-photo-link {
+        margin-top: 12px;
+        padding: 12px 10px;
+        border: 1.5px solid currentColor;
+        border-radius: 10px;
+        font-size: 16px;
+        text-decoration: none;
+    }
+}
+
 /* --- step 2: arrival windows as chips */
 .hero-quote-card .hq-window-grid label {
     min-height: 44px !important;

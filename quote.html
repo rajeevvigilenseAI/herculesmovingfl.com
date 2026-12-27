@@ -285,6 +285,8 @@ body.lp{margin:0;font-family:'Roboto Condensed','Open Sans',Arial,sans-serif;col
             <p class="q">Got it, your quote request is in!</p>
             <p class="hint">We'll call or text you shortly. Need it faster?</p>
             <a class="btn go js-call" style="display:inline-block;text-decoration:none;padding:14px 22px" href="tel:+17543542008">📞 Call (754) 354-2008</a>
+            <p class="hint" style="margin-top:18px">Want your price in writing now?</p>
+            <a class="btn back" id="pdf-estimate" style="display:inline-block;text-decoration:none;padding:14px 22px" href="/estimate">Get my PDF estimate</a>
           </div>
         </div>
       </form>
@@ -912,6 +914,20 @@ body.lp{margin:0;font-family:'Roboto Condensed','Open Sans',Arial,sans-serif;col
       a.addEventListener("click", function () { track("track", "Contact"); lead(); });
     }
 
+    // "Get my PDF estimate" opens with these answers filled in. They go through
+    // the tab's own storage, so no name or phone is ever in a link.
+    function sent7() {
+      try {
+        sessionStorage.setItem("hq_estimate_prefill", JSON.stringify({
+          sent: true, from: data.from, to: data.to,
+          size: { "Just a Few Items": 5, "Studio": 0, "1 Bedroom": 1, "2 Bedrooms": 2, "3 Bedrooms": 3, "4+ Bedrooms": 4 }[data.homeSize],
+          moveDate: data.moveDate, flexible: data.flexible === "Yes",
+          name: (fn + " " + ln).trim(), phone: ph, email: em
+        }));
+        sessionStorage.removeItem("hq_estimate");
+      } catch (e) { /* the page just opens empty */ }
+      show(7);
+    }
     var unreachable = false;
     var timedOut = new Promise(function (_, reject) {
       setTimeout(function () { unreachable = true; reject(new Error("No reply after 15s")); }, 15000);
@@ -930,7 +946,7 @@ body.lp{margin:0;font-family:'Roboto Condensed','Open Sans',Arial,sans-serif;col
       })
       .then(function () {
         lead();
-        show(7);
+        sent7();
       })
       .catch(function (ex) {
         if (window.console) console.error("Quote form send failed, trying Web3Forms:", ex);
@@ -942,7 +958,7 @@ body.lp{margin:0;font-family:'Roboto Condensed','Open Sans',Arial,sans-serif;col
         sent
           .then(function () {
             lead();
-            show(7);
+            sent7();
           })
           .catch(function (ex2) {
             if (window.console) console.error("Web3Forms backup failed too:", ex2);

@@ -2,558 +2,211 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- A link our office sent carries a private key after "#t=". Taken out of the address before any
+     ad or analytics tag below can see it. Keep this first. -->
+<script>
+(function () {
+  var m = /[#&]t=([a-f0-9]{32})/.exec(location.hash);
+  if (!m) return;
+  try { sessionStorage.setItem("hq_estimate", m[1]); } catch (e) { window.HerculesEstimateToken = m[1]; }
+  history.replaceState(null, "", location.pathname + location.search);
+})();
+</script>
+<!-- OpenAI Ads pixel -->
+<script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f)}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"YLUkK38NyaoC8sNnu2AXGe",debug:false});</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KN18M4EST2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-KN18M4EST2');
+</script>
 <!-- Separate phone number for ChatGPT ad visitors -->
 <script src="/js/ad-phone.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Moving Estimate Builder | Hercules Local Movers</title>
-<meta name="description" content="Build your South Florida moving estimate item by item: add your furniture and boxes, watch your truck load up, and see the time, crew and price.">
-<!-- Kept out of search until the add-on prices are confirmed by the office. -->
-<meta name="robots" content="noindex, nofollow">
+<title>Moving Estimate From Photos, With a PDF | Hercules Local Movers</title>
+<meta name="description" content="See your South Florida moving price in a minute. Add photos of your rooms, check the item list, and download your estimate as a PDF.">
+<link rel="canonical" href="https://herculesmovingfl.com/estimate">
+<meta property="og:title" content="Moving Estimate From Photos, With a PDF | Hercules Local Movers">
+<meta property="og:description" content="See your moving price in a minute, add photos of your rooms, and download your estimate as a PDF.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://herculesmovingfl.com/estimate">
+<meta property="og:image" content="https://herculesmovingfl.com/images/hercules-banner.jpg">
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/favicon.png">
 <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.5.0/css/all.css" integrity="sha384-B4dIYHKNBt8Bc12p+WXckhzcICo0wtJAoU8YZTY5qE0Id1GSseTk6S+L3BlXeVIU" crossorigin="anonymous">
 <link href="https://fonts.googleapis.com/css?family=Roboto+Condensed:400,700|Oswald:500,600,700&display=swap" rel="stylesheet">
 
-<style>
-/* Shell matches /quote. */
-:root{--orange:#F07F22;--orange-d:#D96A10;--navy:#13294B;--navy-2:#1C3A66;--ink:#1B2433;--muted:#5B6678;--line:#E3E8EF;--bg:#F6F8FB;--green:#1F9D55}
-*{box-sizing:border-box}
-body{margin:0;font-family:'Roboto Condensed','Open Sans',Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.45;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:Oswald,'Roboto Condensed',sans-serif;line-height:1.15;margin:0 0 .4rem;color:var(--navy)}
-.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
-[hidden]{display:none!important}
+<link rel="stylesheet" href="photo-estimate.css">
+<!-- Meta Pixel: Hercules Direct (Regal Lifestyle LLC) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1082695464638906');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1082695464638906&ev=PageView&noscript=1"></noscript>
 
-.top{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);font-family:Oswald,sans-serif;font-weight:700;font-size:1.2rem;white-space:nowrap}
-.brand img{height:40px}
-.call{display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:#fff;text-decoration:none;font-weight:700;padding:9px 15px;border-radius:999px;white-space:nowrap}
-@media(max-width:420px){.brand span{display:none}.call{padding:8px 12px}}
-
-.hero{background:linear-gradient(160deg,var(--navy),var(--navy-2) 60%,#24497F);color:#fff;text-align:center;padding:22px 0 18px}
-.hero h1{color:#fff;font-size:clamp(1.6rem,4.5vw,2.5rem);text-transform:uppercase;margin:0}
-.hero h1 em{font-style:normal;color:var(--orange)}
-.hero p{color:#DCE6F5;margin:6px auto 0;max-width:38rem}
-
-/* Layout: scene left (sticky), steps right. Stacked on phones. */
-/* This page runs wider than the rest of the site so the map can breathe. */
-main.wrap,.board.wrap{max-width:1440px}
-/* Form on the left with most of the room; a slim scene column on the right. */
-.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:22px;align-items:start;padding:18px 20px 18px}
-body:not(.has-scene) .grid{padding-bottom:120px}
-.steps-col{order:1}
-.scene-col{order:2;position:sticky;top:72px}
-body:not(.has-scene) .scene-col{position:static}
-@media(max-width:860px){
-  /* Phones: the scene is a short strip pinned above the calculator. */
-  .grid{grid-template-columns:1fr;gap:10px;padding-top:10px}
-  .scene-col{order:0;position:static}
-}
-
-/* ----------------------------------------------------------- route map */
-.scene{position:relative;height:clamp(320px,calc(100vh - 300px),620px);border-radius:18px;overflow:hidden;background:#E8EEF5;box-shadow:0 14px 40px rgba(10,25,50,.14)}
-.scene .mm-map{position:absolute;inset:0}
-.map-empty{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:500;background:#fff;border-radius:12px;padding:10px 14px;font-weight:700;color:var(--navy);box-shadow:0 6px 18px rgba(10,25,50,.15);text-align:center;max-width:80%}
-.mm-close{display:none;position:absolute;right:8px;top:8px;z-index:600;width:34px;height:34px;border-radius:9px;border:0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25);font-size:18px;cursor:pointer}
-.scene .leaflet-control-attribution{font-size:10px}
-.mm-pin{background:none;border:0}
-.mm-pin span{display:block;font-size:24px;line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
-.stat-btn{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;font:inherit;font-size:.82rem;font-weight:700;color:var(--navy);cursor:pointer}
-@media(max-width:860px){
-  /* Phones: the map is a pop-up opened from the strip. */
-  .scene-col{display:none}
-  body.map-open .scene-col{display:block;position:fixed;left:12px;right:12px;top:72px;z-index:70;margin:0;padding:0;background:none}
-  body.map-open .scene{height:60vh}
-  body.map-open .mm-close{display:block}
-  body.map-open .stats{display:none}
-}
-@media(min-width:861px){.stat-btn#mm-open{display:none}}
-
-/* ------------------------------------------------- the strip on top */
-/* A straight road from pickup to delivery with the truck and two movers,
-   in the light card style of the homepage. */
-.lane{max-width:1440px;padding:14px 20px 0}
-.lane-card{background:#fff;border-radius:18px;box-shadow:0 2px 4px rgba(16,24,40,.04),0 10px 24px rgba(16,24,40,.08);border:1px solid rgba(23,32,51,.06);padding:12px 16px 10px}
-.lane-row{display:flex;align-items:flex-end;gap:10px}
-.lane-end{flex:none;display:flex;flex-direction:column;align-items:center;max-width:110px;text-align:center;line-height:1.15}
-.lane-ico{font-size:30px;line-height:1}
-.lane-end b{font-size:.85rem;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px}
-.lane-end i{font-style:normal;font-size:.75rem;color:var(--orange-d)}
-.lane-road{position:relative;flex:1;height:64px;margin:0 30px}
-.lane-line{position:absolute;left:0;right:0;bottom:10px;height:8px;border-radius:9px;background:#5B6678}
-.lane-line::after{content:"";position:absolute;left:6px;right:6px;top:3px;border-top:2px dashed #fff}
-.lane-stop{position:absolute;bottom:14px;transform:translateX(-50%);font-size:20px;line-height:1;text-align:center;white-space:nowrap}
-.lane-stop b{display:block;font-size:.7rem;color:var(--navy);margin-bottom:1px}
-.lane-truck{position:absolute;left:0;bottom:14px;display:flex;align-items:flex-end;gap:2px;transition:left 1.1s ease-in-out,transform 1.1s ease-in-out;z-index:2}
-.lane-tk{position:relative;font-size:38px;line-height:1;display:inline-block;transform:scaleX(-1)}
-.lane-meter{position:absolute;left:6px;right:6px;bottom:-5px;height:4px;border-radius:9px;background:#E3E8EF;overflow:hidden;transform:scaleX(-1)}
-.lane-meter i{display:block;height:100%;width:0;background:var(--orange);transition:width .5s}
-.lane-crew{display:flex;font-size:20px}
-.lane .mv{display:inline-flex;flex-direction:column;align-items:center;line-height:.9;animation:hop .5s ease-in-out infinite alternate}
-.lane .mv:nth-child(2n){animation-delay:.25s}
-.lane .mv i{font-style:normal;font-size:.8em;margin-bottom:-3px}
-@keyframes hop{to{transform:translateY(-3px)}}
-.lane-truck.gulp .lane-tk{animation:gulp .3s}
-@keyframes gulp{50%{transform:scaleX(-1) scale(1.15,.9)}}
-.lane-pop{position:absolute;right:10px;bottom:30px;font-size:22px;animation:popin .85s ease-in forwards;pointer-events:none}
-@keyframes popin{0%{transform:translateY(0) scale(.6);opacity:0}35%{transform:translateY(-26px) scale(1.15);opacity:1}100%{transform:translateY(8px) scale(.4);opacity:0}}
-.lane-info{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:.88rem}
-.lane-msg{flex:1;min-width:0;color:var(--ink);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lane-msg.pop{animation:pop .3s}
-@keyframes pop{from{transform:translateY(3px);opacity:.3}}
-.lane-miles{color:var(--muted);font-weight:700;white-space:nowrap}
-@media(max-width:860px){
-  .lane{padding:8px 12px 0}
-  body.has-scene .lane{position:sticky;top:60px;z-index:20;background:var(--bg);padding-bottom:6px}
-  body.has-scene.reading .lane{position:static}
-  .lane-card{padding:8px 10px 8px;border-radius:14px}
-  .lane-ico{font-size:22px}
-  .lane-end{max-width:80px}
-  .lane-end b{font-size:.72rem;max-width:80px}
-  .lane-road{height:48px;margin:0 16px}
-  .lane-tk{font-size:28px}
-  .lane-crew{font-size:15px}
-  .lane-stop{font-size:16px}
-  .lane-info{font-size:.78rem;margin-top:4px}
-}
-
-.stats{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.stats span{flex:1;min-width:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:7px 10px;font-size:.88rem;text-align:center;white-space:nowrap}
-.stats b{color:var(--navy)}
-@media(max-width:860px){.stats{margin-top:6px}.stats span{padding:5px 6px;font-size:.8rem}}
-body:not(.has-scene) .stats{display:none}
-
-/* ------------------------------------------------------------- the cards */
-.card{background:#fff;border-radius:16px;box-shadow:0 8px 28px rgba(10,25,50,.08);padding:18px;margin-bottom:14px;border-top:4px solid var(--orange)}
-.card h2{font-size:1.35rem}
-.card .hint{color:var(--muted);font-size:.92rem;margin:0 0 10px}
-label.f{display:block;font-weight:700;font-size:.9rem;margin:10px 0 5px}
-.in,select.in{width:100%;font:inherit;font-size:16px;padding:12px 13px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
-.in:focus{border-color:var(--orange);outline:none}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:420px){.row2{grid-template-columns:1fr}}
-.err{color:#C0392B;font-size:.9rem;min-height:1.1em;margin-top:6px}
-.btn{border:0;border-radius:12px;padding:14px 16px;font:inherit;font-weight:700;font-size:1.05rem;cursor:pointer}
-.btn.go{background:var(--orange);color:#fff;width:100%}
-.btn.go:hover{background:var(--orange-d)}
-.btn.go[disabled]{opacity:.55;cursor:not-allowed}
-.btn.ghost{background:var(--bg);border:1px solid var(--line);color:var(--ink);padding:8px 12px;font-size:.9rem}
-.linkish{background:none;border:0;color:var(--navy);text-decoration:underline;font:inherit;font-size:.88rem;cursor:pointer;padding:0}
-
-.ac{position:relative}
-.ac-list{position:absolute;top:100%;left:0;right:0;z-index:30;margin:4px 0 0;padding:4px 0;list-style:none;max-height:260px;overflow-y:auto;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 24px rgba(10,25,50,.16)}
-.ac-list li{padding:9px 13px;cursor:pointer;font-size:16px;display:flex;align-items:center;gap:8px}
-.ac-list li .e{font-size:20px}
-.ac-list li small{margin-left:auto;color:var(--muted);font-size:.78rem}
-.ac-list li.on,.ac-list li:hover{background:#FFF4E8}
-.ac-list li.none{color:var(--muted);cursor:default;font-size:.9rem}
-
-.adder{display:flex;gap:8px;align-items:stretch}
-.adder .ac{flex:1}
-.qty{display:flex;align-items:center;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
-.qty button{border:0;background:var(--bg);width:34px;height:100%;font-size:1.2rem;cursor:pointer}
-.qty input{width:38px;border:0;text-align:center;font:inherit;font-size:16px;font-weight:700;-moz-appearance:textfield}
-.qty input::-webkit-outer-spin-button,.qty input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-.adder .add{width:auto;padding:0 16px;white-space:nowrap}
-@media(max-width:420px){.adder{flex-wrap:wrap}.adder .ac{flex-basis:100%}.adder .qty{flex:1;justify-content:space-between}.adder .qty input{flex:1}.adder .add{flex:1}}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 10px;font:inherit;font-size:.88rem;cursor:pointer}
-.chip:hover{border-color:var(--orange);background:#FFF4E8}
-
-.sect{margin-top:16px}
-.sect h3{font-size:1.05rem;display:flex;align-items:center;gap:8px}
-.sect h3 small{font-family:'Roboto Condensed',sans-serif;font-weight:400;color:var(--muted);font-size:.85rem;margin-left:auto}
-.lines{list-style:none;margin:0;padding:0}
-.lines li{display:flex;align-items:center;gap:9px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;background:#fff}
-.lines li .e{font-size:20px;width:26px;text-align:center;flex:none}
-.lines li .nm{flex:1;min-width:0}
-.lines li small{color:var(--muted);font-size:.8rem}
-.lines li small.hv{color:#B4441A;font-weight:700}
-.lines.inc li{background:#F2FBF5;border-color:#CDEFD9}
-.lines.inc li.base .nm::after{content:"✓";color:var(--green);font-weight:700;margin-left:6px}
-.lines .mine{border-style:dashed}
-.lines li .step{display:flex;align-items:center;gap:6px;flex:none}
-.lines li .step button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:1.05rem;cursor:pointer;line-height:1}
-.lines li .step b{min-width:18px;text-align:center}
-.lines.ext li{background:#FCFCFD}
-.lines.ext li.auto{background:#FFF8EF;border-color:#F6DEC2}
-.lines.ext li.auto:not(.on){opacity:.7}
-.lines.ext li.on{border-color:var(--orange);background:#FFF4E8}
-.sug{border:0;background:var(--navy);color:#fff;border-radius:999px;font:inherit;font-size:.75rem;padding:2px 8px;cursor:pointer;margin-left:4px}
-.lines.ask li label{display:flex;align-items:center;gap:8px;width:100%;cursor:pointer}
-.lines.ask li label small{margin-left:auto}
-.floor-edit{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
-.floor-edit select{padding:7px 8px;font-size:14px}
-.empty{color:var(--muted);font-size:.9rem;padding:4px 2px 8px}
-.rooms{margin-top:12px}
-.rooms p{margin:6px 0;font-size:.92rem}
-.presets .chip{margin:2px 2px}
-.room-chips{display:flex;flex-wrap:wrap;gap:6px}
-.room-chips .chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
-.room-panel{margin-top:8px;border:1px solid var(--line);border-radius:12px;padding:6px;display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#FCFCFD}
-@media(max-width:480px){.room-panel{grid-template-columns:1fr}}
-.room-panel .ri{display:flex;align-items:center;gap:6px;padding:5px 6px;border-radius:8px;background:#fff;border:1px solid var(--line)}
-.room-panel .ri.has{border-color:var(--green);background:#F2FBF5}
-.room-panel .ri .nm{flex:1;min-width:0;font-size:.88rem;line-height:1.2}
-.room-panel .ri .step{display:flex;align-items:center;gap:4px}
-.room-panel .ri .step button{width:26px;height:26px;border-radius:7px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:1rem;line-height:1}
-.room-panel .ri .step b{min-width:16px;text-align:center}
-.btn.wide{width:100%;margin-top:8px;padding:12px}
-.addr{display:grid;grid-template-columns:1fr 210px;gap:10px}
-@media(max-width:560px){.addr{grid-template-columns:1fr}}
-.add-stop{display:inline-block;margin:10px 0 2px}
-.addr-stop{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;margin-top:8px}
-.addr-stop .mv-btn{height:46px}
-.two-btn{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:4px}
-.two-btn .btn{width:100%}
-.two-btn .btn.ghost{padding:14px 12px;font-size:1rem}
-@media(max-width:420px){.two-btn{grid-template-columns:1fr}}
-.bldg{border:1px solid var(--line);border-radius:10px;margin:12px 0 0;padding:6px 10px 8px}
-.bldg legend{font-weight:700;font-size:.9rem;padding:0 4px;color:var(--navy)}
-.stops{margin-top:12px;border:1px dashed var(--line);border-radius:12px;padding:8px 10px;background:#FCFCFD}
-.stops summary{cursor:pointer;font-weight:700;color:var(--navy)}
-.stops summary small{font-weight:400;color:var(--muted)}
-.stops summary span{margin-left:6px;color:var(--orange-d)}
-.stops .lines{margin-top:8px}
-.stop-add{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.stop-add .ac{flex:1 1 220px}
-.stop-add select{flex:1 1 130px;width:auto}
-.stop-add .btn{flex:none}
-.stop-add .in{padding:9px 10px}
-
-.home.stop .bld{font-size:30px}
-.home.stop .tag{background:#FFF4E8}
-.live .timeline li{padding:5px 0;font-size:.95rem}
-.live .timeline li.muted{color:var(--muted)}
-@media(max-width:860px){.live{display:none}}
-
-/* Included / Not included board */
-/* Columns stretch to the same height so the whole column takes a drop. */
-.board{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:0 20px 130px;align-items:stretch}
-.zone h4 small{font-family:'Roboto Condensed',sans-serif;font-weight:400;color:var(--muted);font-size:.8rem}
-@media(max-width:760px){.board{grid-template-columns:1fr;gap:14px;padding:0 16px 150px}}
-.zone{background:#fff;border-radius:16px;box-shadow:0 8px 28px rgba(10,25,50,.08);padding:16px;border-top:4px solid var(--green);min-height:220px;transition:box-shadow .15s,background .15s}
-.zone.ext-zone{border-top-color:var(--orange)}
-.zone h3{font-size:1.2rem;display:flex;align-items:center;gap:8px}
-.zone h3 small{font-family:'Roboto Condensed',sans-serif;font-weight:400;color:var(--muted);font-size:.85rem;margin-left:auto}
-.zone h4{font-size:.95rem;margin:14px 0 6px;color:var(--navy);font-family:Oswald,sans-serif;font-weight:500}
-.zone.over{background:#FFF8EF;box-shadow:0 0 0 3px var(--orange),0 8px 28px rgba(10,25,50,.12)}
-.zone.inc-zone.over{background:#F2FBF5;box-shadow:0 0 0 3px var(--green),0 8px 28px rgba(10,25,50,.12)}
-.lines li.drag{cursor:grab;-webkit-user-select:none;user-select:none}
-body.is-dragging{-webkit-user-select:none;user-select:none;cursor:grabbing}
-.lines li.drag.dragging{opacity:.35}
-.grip{flex:none;color:#9AA6B8;font-size:1.1rem;cursor:grab;touch-action:none;padding:0 2px;user-select:none}
-.mv-btn{flex:none;border:1px solid var(--line);background:#fff;border-radius:8px;font:inherit;font-size:.8rem;font-weight:700;padding:4px 8px;cursor:pointer;color:var(--navy);white-space:nowrap}
-.mv-btn:hover{border-color:var(--orange)}
-.drag-ghost{position:fixed;z-index:200;pointer-events:none;margin:0;list-style:none;box-shadow:0 14px 30px rgba(10,25,50,.25);transform:rotate(-2deg);opacity:.95}
-
-/* Sticky running total */
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:45;background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(10,25,50,.1)}
-.bar .wrap{display:flex;align-items:center;gap:12px;padding:10px 16px}
-.bar .nums{display:flex;gap:14px;font-size:.95rem;white-space:nowrap}
-.bar .nums b{font-family:Oswald,sans-serif;font-size:1.25rem;color:var(--navy)}
-.bar .nums .p b{color:var(--orange-d)}
-.bar .btn{margin-left:auto;width:auto;min-width:200px}
-body:not(.has-scene) .bar{display:none}
-@media(max-width:560px){.bar .wrap{flex-wrap:wrap;gap:6px;padding:8px 12px}.bar .nums{width:100%;justify-content:space-between}.bar .btn{width:100%;min-width:0;padding:12px}}
-
-/* Result */
-.timeline,.price{list-style:none;margin:0;padding:0}
-.timeline li,.price li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
-.timeline li.sum{border-bottom:0;font-weight:700}
-.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--navy);color:#fff}
-.total b{font-family:Oswald,sans-serif;font-size:2rem;color:var(--orange)}
-.fine{font-size:.8rem;color:var(--muted);margin-top:10px}
-.check{display:flex;gap:8px;align-items:flex-start;font-size:.88rem;color:var(--muted);margin-top:10px}
-.sent{text-align:center;padding:10px 0}
-.sent .big{font-size:52px}
-.foot{background:#0D1D36;color:#9FB1CB;font-size:.85rem;padding:22px 0 110px;text-align:center}
-.foot a{color:#C9D6EA}
-.hp{position:absolute;left:-9999px}
-
-@media (prefers-reduced-motion: reduce){
-  .lane .mv,.lane-truck{animation:none!important;transition:none!important}
-}
-</style>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="/"><img src="images/Hercules%20Moving%20(1).png" alt="Hercules Local Movers logo"><span>Hercules Local Movers</span></a>
-    <a class="call" href="tel:+17543542008"><i class="fas fa-phone"></i> (754) 354-2008</a>
+    <a class="brand" href="/"><img src="images/Hercules%20Moving%20(1).png" alt="Hercules Local Movers"><span>Hercules Local Movers</span></a>
+    <a class="call" href="tel:+17543542008"><i class="fas fa-phone" aria-hidden="true"></i> (754) 354-2008</a>
   </div>
 </header>
 
-<section class="hero">
-  <div class="wrap">
-    <h1>Build your <em>moving estimate</em></h1>
-    <p>Add what you're moving, watch it load up, and see your time, crew and price. No phone call needed.</p>
-  </div>
-</section>
-
-<!-- The strip: pickup to delivery with the truck and two movers -->
-<section class="wrap lane" id="lane" hidden>
-  <div class="lane-card">
-    <div class="lane-row">
-      <div class="lane-end"><span class="lane-ico">🏠</span><b id="lane-from">Pickup</b><i id="lane-from-floor"></i></div>
-      <div class="lane-road">
-        <div class="lane-line"></div>
-        <div id="lane-stops"></div>
-        <div class="lane-truck" id="lane-truck">
-          <span class="lane-crew"><span class="mv"><i>📦</i>🧍‍♂️</span><span class="mv"><i>🪑</i>🧍‍♂️</span><span id="mover-extra"></span></span>
-          <span class="lane-tk">🚚<span class="lane-meter"><i id="lane-fill"></i></span></span>
-        </div>
-      </div>
-      <div class="lane-end"><span class="lane-ico">🏡</span><b id="lane-to">Delivery</b><i id="lane-to-floor"></i></div>
-    </div>
-    <div class="lane-info" aria-live="polite">
-      <span class="lane-msg" id="lane-msg"></span>
-      <span class="lane-miles" id="lane-miles"></span>
-      <button type="button" class="stat-btn" id="mm-open" hidden>🗺️ Route</button>
-    </div>
-  </div>
-</section>
-
-<main class="wrap grid">
-  <!-- The animated scene -->
-  <div class="scene-col">
-    <div class="scene" id="scene">
-      <div class="mm-map"></div>
-      <div class="map-empty" id="map-empty">📍 Enter your addresses to see your real route</div>
-      <button type="button" class="mm-close" id="mm-close" aria-label="Close map">✕</button>
-    </div>
-    <div class="stats" aria-live="polite">
-      <span>🚚 <b id="cargo-text">0% full</b></span>
-      <span>💪 <b id="mover-count">2</b> movers</span>
-      <span>📍 <b id="trip-short">-</b></span>
-    </div>
+<main class="wrap">
+  <div class="intro" id="intro">
+    <h1>Your moving estimate, with a PDF</h1>
+    <p>Tell us about your move, add photos of your rooms, and see your price.</p>
   </div>
 
-  <div class="steps-col">
-    <!-- Step 1: where -->
-    <section class="card est-step" id="step-where">
-      <h2>👋 Let's get your move priced</h2>
-      <p class="hint">Tell us who you are and where you're moving. Build your estimate now, or we'll reach out to you.</p>
-      <div class="row2">
-        <div><label class="f" for="st-name">👤 Your name</label><input class="in" id="st-name" autocomplete="name"></div>
-        <div><label class="f" for="st-ph">📱 Mobile phone</label><input class="in" id="st-ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="(555) 555-5555"></div>
-      </div>
-      <label class="f" for="st-em">✉️ Email <small>(optional)</small></label>
-      <input class="in" id="st-em" type="email" autocomplete="email">
-      <div class="addr">
-        <div><label class="f" for="pickup">🏠 Pickup address</label><input class="in" id="pickup" placeholder="e.g. 465 Brickell Ave, Miami"></div>
-        <div><label class="f" for="pickup-floor">Floor</label><select class="in" id="pickup-floor">
-          <option value="ground">🏠 House or ground floor</option>
-          <option value="elevator">🛗 Building with elevator</option>
-          <option value="stairs-2">🪜 Stairs: 2nd floor</option>
-          <option value="stairs-3">🪜 Stairs: 3rd floor</option>
-          <option value="stairs-4">🪜 Stairs: 4th floor</option>
-          <option value="stairs-5">🪜 Stairs: 5th floor+</option>
-        </select></div>
-      </div>
-      <div id="st-stops"></div>
-      <button type="button" class="linkish add-stop" id="st-add-stop">➕ Add a stop on the way</button>
-      <div class="addr">
-        <div><label class="f" for="dropoff">🏁 Drop-off address <small>(optional)</small></label><input class="in" id="dropoff" placeholder="e.g. Fort Lauderdale or 33301"></div>
-        <div><label class="f" for="dropoff-floor">Floor</label><select class="in" id="dropoff-floor">
-          <option value="ground">🏠 House or ground floor</option>
-          <option value="elevator">🛗 Building with elevator</option>
-          <option value="stairs-2">🪜 Stairs: 2nd floor</option>
-          <option value="stairs-3">🪜 Stairs: 3rd floor</option>
-          <option value="stairs-4">🪜 Stairs: 4th floor</option>
-          <option value="stairs-5">🪜 Stairs: 5th floor+</option>
-        </select></div>
-      </div>
-      <p class="fine">By continuing, you agree Hercules Local Movers may call or text you about your move. Msg &amp; data rates may apply. Reply STOP to opt out.</p>
-      <input class="hp" id="st-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div class="err" id="where-err"></div>
-      <div class="two-btn">
-        <button type="button" class="btn ghost" id="reach-go">📞 Reach out to me</button>
-        <button type="button" class="btn go" id="where-go">🧮 Build my estimate ➜</button>
-      </div>
-      <div class="sent" id="reach-sent" hidden>
-        <div class="big">📞</div>
-        <h3>Thanks! We'll reach out shortly.</h3>
-        <p>Reference <b id="reach-ref"></b>. Need us now? <a href="tel:+17543542008">(754) 354-2008</a></p>
-        <button type="button" class="linkish" id="reach-build">🧮 Want a price now? Build your estimate</button>
-      </div>
-    </section>
+  <div class="card" id="card">
+    <div class="progress" id="progress" aria-hidden="true"><i></i></div>
+    <p class="count" id="count" aria-live="polite">Step 1 of 4</p>
+    <p class="loading" id="loading" hidden>Loading your estimate…</p>
 
-    <!-- Step 2: items -->
-    <section class="card est-step" id="step-items" hidden>
-      <h2>📦 What's going in the truck?</h2>
-      <p class="hint">Search your items, set how many, and toss them in. <button type="button" class="linkish" id="edit-where">Change addresses</button></p>
-      <details class="stops" id="stops-box">
-        <summary>📍 Extra stops <small>$50 each</small> <span id="stop-count"></span></summary>
-        <ul class="lines inc" id="stop-list"></ul>
-        <div class="stop-add">
-          <input class="in" id="stop-input" placeholder="Stop address, city or ZIP" aria-label="Extra stop address">
-          <select class="in" id="stop-kind" aria-label="Stop type"><option value="stop">Stop on the way</option><option value="pickup">Extra pickup</option><option value="dropoff">Extra drop-off</option></select>
-          <button type="button" class="btn ghost" id="stop-add">➕ Add stop</button>
-        </div>
-        <div class="err" id="stop-err"></div>
-      </details>
-      <div class="adder">
-        <div class="ac">
-          <input class="in" id="item-search" placeholder="🔎 Sofa, queen bed, boxes…" autocomplete="off" aria-label="Search items">
-          <ul class="ac-list" id="item-list" hidden></ul>
-        </div>
-        <div class="qty">
-          <button type="button" id="qty-minus" aria-label="Fewer">−</button>
-          <input id="qty" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="How many">
-          <button type="button" id="qty-plus" aria-label="More">+</button>
-        </div>
-        <button type="button" class="btn go add" id="add-item">Add ➜</button>
+    <!-- 1. The move -->
+    <form class="step" id="step-move" novalidate>
+      <h2 tabindex="-1">Your move</h2>
+      <div class="place">
+        <div><label for="from">Pickup address</label><input id="from" placeholder="Street and city, or ZIP" autocomplete="off"></div>
+        <div><label for="from-access">Getting in</label><select id="from-access"><option value="ground">Ground floor</option><option value="elevator">Elevator</option><option value="stairs">Stairs</option></select></div>
+        <div class="flights" id="from-flights-row" hidden><label for="from-flights">Flights of stairs at pickup</label><input id="from-flights" type="number" inputmode="numeric" min="1" max="20" value="2"><small>One floor is usually 2 flights.</small></div>
       </div>
-      <div class="err" id="item-err"></div>
-      <div class="chips" id="chips" hidden></div>
-      <div class="rooms">
-        <p class="presets"><b>⚡ Start from a typical home:</b> <span id="presets"></span></p>
-        <p class="rooms-head"><b>🏠 Or add room by room:</b></p>
-        <div class="room-chips" id="room-chips"></div>
-        <div class="room-panel" id="room-panel" hidden></div>
+      <div class="place">
+        <div><label for="to">Drop-off address</label><input id="to" placeholder="Street and city, or ZIP" autocomplete="off"></div>
+        <div><label for="to-access">Getting in</label><select id="to-access"><option value="ground">Ground floor</option><option value="elevator">Elevator</option><option value="stairs">Stairs</option></select></div>
+        <div class="flights" id="to-flights-row" hidden><label for="to-flights">Flights of stairs at drop-off</label><input id="to-flights" type="number" inputmode="numeric" min="1" max="20" value="2"><small>One floor is usually 2 flights.</small></div>
       </div>
-
-    </section>
-
-    <!-- Live running estimate, beside the map on computers -->
-    <section class="card live" id="live" hidden>
-      <h2>🧾 Your estimate so far</h2>
-      <ul class="timeline" id="live-lines"></ul>
-      <div class="total"><span>Estimated total</span><b id="live-total">-</b></div>
-      <button type="button" class="btn go" id="go-live" disabled style="margin-top:12px">🧾 See my full estimate ➜</button>
-      <p class="fine">See the full breakdown, then send it to us to lock it in.</p>
-    </section>
-
-    <!-- Step 3: result -->
-    <section class="card est-step" id="step-result" hidden>
-      <h2>🎉 Your moving estimate</h2>
-      <h3 style="font-size:1rem;margin-top:10px">⏱️ How the time adds up</h3>
-      <ul class="timeline" id="timeline"></ul>
-      <h3 style="font-size:1rem;margin-top:14px">💵 Price</h3>
-      <ul class="price" id="price-lines"></ul>
-      <div class="total"><span>Estimated total</span><b id="price-total"></b></div>
-      <p class="fine" id="price-asks"></p>
-      <p class="fine" id="price-big" hidden>🚛 Your items look like more than one truckload, so we'll confirm the extra truck or trip by phone.</p>
-      <p class="fine">This is an estimate, not a final invoice: your crew bills the actual time. Hercules Local Movers is registered with the State of Florida as a Mover. Registration No. IM150012. See our <a href="terms.html" target="_blank" rel="noopener">terms</a> and <a href="privacy.html" target="_blank" rel="noopener">privacy policy</a>.</p>
-
-      <form id="send-form" novalidate>
-        <h3 style="font-size:1.1rem;margin-top:16px">📲 Lock it in: send us this estimate</h3>
-        <p class="hint">We'll text or call to confirm, usually within the hour.</p>
-        <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div class="row2">
-          <div><label class="f" for="fn">👤 First name</label><input class="in" id="fn" autocomplete="given-name"></div>
-          <div><label class="f" for="ln">Last name</label><input class="in" id="ln" autocomplete="family-name"></div>
+      <fieldset>
+        <legend>How much are you moving?</legend>
+        <div class="tiles" id="sizes">
+          <label><input type="radio" name="size" value="5"><span><b aria-hidden="true">📦</b>A few items</span></label>
+          <label><input type="radio" name="size" value="0"><span><b aria-hidden="true">🛋️</b>Studio</span></label>
+          <label><input type="radio" name="size" value="1"><span><b aria-hidden="true">🛏️</b>1 bedroom</span></label>
+          <label><input type="radio" name="size" value="2"><span><b aria-hidden="true">🏠</b>2 bedrooms</span></label>
+          <label><input type="radio" name="size" value="3"><span><b aria-hidden="true">🏡</b>3 bedrooms</span></label>
+          <label><input type="radio" name="size" value="4"><span><b aria-hidden="true">🏘️</b>4+ bedrooms</span></label>
         </div>
-        <div class="row2">
-          <div><label class="f" for="ph">📱 Mobile phone</label><input class="in" id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="(555) 555-5555"></div>
-          <div><label class="f" for="em">✉️ Email <small>(optional)</small></label><input class="in" id="em" type="email" autocomplete="email"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Add photos of your rooms <small>Optional</small></legend>
+        <p class="sub hint">Tap a room. One or two wide photos of each is enough, and we list the items for you.</p>
+        <div class="tiles" id="rooms"></div>
+        <div class="shots" id="shots"></div>
+        <p class="error" id="photo-error" role="alert"></p>
+      </fieldset>
+      <fieldset>
+        <legend>Moving any of these? <small>Leave blank if not</small></legend>
+        <div class="tiles" id="specials">
+          <label><input type="checkbox" value="safe"><span><b aria-hidden="true">🔒</b>Safe</span></label>
+          <label><input type="checkbox" value="piano"><span><b aria-hidden="true">🎹</b>Piano</span></label>
+          <label><input type="checkbox" value="pool table"><span><b aria-hidden="true">🎱</b>Pool table</span></label>
         </div>
-        <label class="f" for="date">📅 Move date</label>
-        <input class="in" id="date" type="date">
-        <label class="check"><input type="checkbox" id="flex"> 🤷 My date is flexible</label>
-        <div class="row2">
-          <div><label class="f" for="window">🕗 Arrival window</label><select class="in" id="window"><option value="">Any time</option></select></div>
-          <div><label class="f" for="mtype">🏷️ Type of move</label><select class="in" id="mtype"><option>Home</option><option>Apartment or condo</option><option>Office or business</option><option>Other</option></select></div>
-        </div>
-        <div class="row2">
-          <div><label class="f" for="storage">🏬 Need storage between homes?</label><select class="in" id="storage"><option>No</option><option>Yes</option><option>Not sure yet</option></select></div>
-          <div><label class="f" for="heard">👂 How did you hear about us?</label><select class="in" id="heard"><option value="">Choose…</option><option>Google</option><option>Facebook or Instagram</option><option>Thumbtack</option><option>Yelp</option><option>Friend or family</option><option>Realtor or building</option><option>Saw our truck</option><option>Returning customer</option><option>Other</option></select></div>
-        </div>
-        <fieldset class="bldg">
-          <legend>🏢 Condo or apartment building?</legend>
-          <label class="check"><input type="checkbox" id="coi"> The building needs a certificate of insurance (COI) from us</label>
-          <label class="check"><input type="checkbox" id="elev-res"> The elevator or loading dock has to be reserved</label>
-        </fieldset>
-        <label class="f" for="notes">📝 Anything else? <small>(optional)</small></label>
-        <input class="in" id="notes" placeholder="Gate code, parking, items not on the list…">
-        <label class="check"><input type="checkbox" checked disabled> By sending, I agree Hercules Local Movers may call or text me about my move. Msg &amp; data rates may apply. Reply STOP to opt out.</label>
-        <div class="err" id="send-err"></div>
-        <button type="submit" class="btn go" id="send" data-choice="deposit">💳 Book it now: $50 deposit</button>
-        <button type="submit" class="btn ghost wide" id="send-plain" data-choice="callback">📲 Just send it, call me to confirm</button>
-        <p class="fine">The $50 deposit holds your date and arrival window and is credited toward your final balance. Rescheduling is free, and cancelling is free up to 24 hours before your move. Paid securely on Square.</p>
-      </form>
-      <div class="sent" id="sent" hidden>
-        <div class="big">🎉</div>
-        <h3 id="sent-title">Got it! Your estimate is with our team.</h3>
-        <p id="sent-text">Reference <b id="sent-ref"></b>. We'll text or call you shortly.</p>
-        <a class="btn go" style="display:inline-block;width:auto;text-decoration:none" href="tel:+17543542008">📞 Call (754) 354-2008</a>
+      </fieldset>
+      <p class="error" data-error role="alert"></p>
+      <div class="nav"><button class="btn" type="submit">See my price</button></div>
+    </form>
+
+    <!-- 2. The price -->
+    <div class="step" id="step-price" hidden>
+      <div id="price-box">
+        <h2 tabindex="-1">Your estimated price</h2>
+        <p class="total" id="price-total"></p>
+        <p class="sub" id="price-sub"></p>
+        <table class="rows"><tbody id="price-rows"></tbody></table>
+        <p class="fine">The final bill is for the actual hours, stairs and items on moving day. Paying by card adds 3.7%.</p>
       </div>
-    </section>
+      <div class="callus" data-call hidden>
+        <h2 tabindex="-1">Let's talk about this one</h2>
+        <p>Call us at <a href="tel:+17543542008">754-354-2008</a> and we will confirm your price.</p>
+        <a class="btn" href="tel:+17543542008">Call 754-354-2008</a>
+        <p class="sub">Or leave your details and we will call you.</p>
+      </div>
+      <div class="nav"><button class="btn ghost" type="button" data-go="move">Back</button><button class="btn" type="button" data-go="contact" id="price-next">Get my PDF estimate</button></div>
+    </div>
+
+    <!-- 3. The customer -->
+    <form class="step" id="step-contact" novalidate hidden>
+      <h2 tabindex="-1">Your details</h2>
+      <label for="date">Move date</label>
+      <input id="date" type="date">
+      <label class="check"><input id="flexible" type="checkbox"> My date is flexible</label>
+      <div id="who">
+        <label for="name">Name</label>
+        <input id="name" autocomplete="name">
+        <label for="phone">Mobile phone</label>
+        <input id="phone" type="tel" inputmode="tel" autocomplete="tel">
+      </div>
+      <label for="email">Email <small id="email-hint">(we send the PDF here)</small></label>
+      <input id="email" type="email" autocomplete="email">
+      <input class="trap" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="fine">By continuing, you agree Hercules Local Movers may call or text you about your move. Msg &amp; data rates may apply. Reply STOP to opt out. See our <a href="terms.html" target="_blank" rel="noopener">terms</a> and <a href="privacy.html" target="_blank" rel="noopener">privacy policy</a>.</p>
+      <p class="error" data-error role="alert"></p>
+      <div class="nav"><button class="btn ghost" type="button" data-go="price">Back</button><button class="btn" type="submit">Continue</button></div>
+    </form>
+
+    <!-- 4. The list -->
+    <div class="step" id="step-items" hidden>
+      <h2 tabindex="-1">What you are moving</h2>
+      <div class="reading" id="reading" hidden role="status"><i aria-hidden="true"></i><p id="reading-text"></p></div>
+      <div id="list">
+        <p class="sub" id="list-hint"></p>
+        <div id="items"></div>
+        <form class="add" id="add" novalidate>
+          <label for="add-item">Add an item</label>
+          <div><input id="add-item" list="item-names" placeholder="Sofa, queen bed, boxes" autocomplete="off"><select id="add-room" aria-label="Room"></select><button class="btn ghost" type="submit">Add</button></div>
+          <datalist id="item-names"></datalist>
+        </form>
+        <p class="error" data-error role="alert"></p>
+        <div class="nav"><button class="btn ghost" type="button" data-go="move">Back</button><button class="btn" type="button" id="finish">Get my PDF estimate</button></div>
+      </div>
+    </div>
+
+    <!-- Done -->
+    <div class="step" id="step-done" hidden>
+      <div id="done-pdf">
+        <h2 tabindex="-1">Your estimate is ready</h2>
+        <p class="total" id="done-total"></p>
+        <p class="sub" id="done-sub"></p>
+        <div class="stack">
+          <a class="btn" id="pdf" target="_blank" rel="noopener">Download my PDF estimate</a>
+          <a class="btn ghost" id="deposit">Hold my date: $50 deposit</a>
+        </div>
+        <p class="fine">The deposit comes off your final bill. A 3.7% card fee is added at checkout.</p>
+      </div>
+      <div class="callus" data-call hidden>
+        <h2 tabindex="-1">We have your list</h2>
+        <p>Call us at <a href="tel:+17543542008">754-354-2008</a> and we will confirm your price.</p>
+        <a class="btn" href="tel:+17543542008">Call 754-354-2008</a>
+      </div>
+      <p class="change">Something wrong? <button type="button" data-go="items">Change my list</button> or <button type="button" data-go="move">change my move</button>.</p>
+    </div>
   </div>
+  <noscript><p class="card">This page needs JavaScript. Call or text us at <a href="tel:+17543542008">(754) 354-2008</a> for your estimate.</p></noscript>
 </main>
-
-<!-- Included / Not included, side by side. Rows can be dragged between them. -->
-<section class="wrap board" id="board" hidden>
-  <div class="zone inc-zone" data-zone="inc">
-    <h3>✅ Included in your move <small id="item-total"></small></h3>
-    <p class="hint">Drag anything from <b>Not included</b> over here to add it.</p>
-    <ul class="lines inc">
-      <li class="base"><span class="e">🚚</span><span class="nm">1 moving truck, sized to your load</span></li>
-      <li class="base"><span class="e">💪</span><span class="nm">2 professional movers</span></li>
-      <li class="base"><span class="e">🧣</span><span class="nm">Moving pads &amp; blankets</span></li>
-      <li class="base"><span class="e">🌀</span><span class="nm">Stretch wrap</span></li>
-      <li class="base"><span class="e">🎞️</span><span class="nm">Tape</span></li>
-      <li class="base" id="asm-row" hidden><span class="e">🔧</span><span class="nm">Taking apart &amp; putting back together <small>~<span id="asm-time"></span>, counted in your hours</small></span></li>
-    </ul>
-    <h4>📦 Your items</h4>
-    <ul class="lines inc" id="my-items"></ul>
-    <p class="empty" id="my-items-empty">Your items will show up here.</p>
-    <h4 id="inc-extras-head" hidden>➕ Added extras</h4>
-    <ul class="lines inc" id="inc-extras"></ul>
-  </div>
-  <div class="zone ext-zone" data-zone="ext">
-    <h3>➕ Not included <small>add only what you need</small></h3>
-    <p class="hint">Drag one of your items here if you'll move it yourself.</p>
-    <ul class="lines ext">
-      <li class="auto" id="stairs-row"><span class="e">🪜</span><span class="nm">Stairs &amp; elevators <small id="stairs-detail"></small>
-        <span class="floor-edit">
-          <select class="in" id="floor-pick-edit" aria-label="Pickup floor"><option value="ground">Pickup: ground</option><option value="elevator">Pickup: elevator</option><option value="stairs-2">Pickup: 2nd fl stairs</option><option value="stairs-3">Pickup: 3rd fl stairs</option><option value="stairs-4">Pickup: 4th fl stairs</option><option value="stairs-5">Pickup: 5th fl+ stairs</option></select>
-          <select class="in" id="floor-drop-edit" aria-label="Delivery floor"><option value="ground">Delivery: ground</option><option value="elevator">Delivery: elevator</option><option value="stairs-2">Delivery: 2nd fl stairs</option><option value="stairs-3">Delivery: 3rd fl stairs</option><option value="stairs-4">Delivery: 4th fl stairs</option><option value="stairs-5">Delivery: 5th fl+ stairs</option></select>
-        </span></span></li>
-      <li class="auto" id="movers-row"><span class="e">💪</span><span class="nm">Extra movers for very heavy items <small id="movers-detail"></small></span></li>
-      <li class="auto on" id="truck-row" hidden><span class="e">🚛</span><span class="nm">Second truck or trip <small>Your items fill more than one truck. We'll confirm by phone.</small></span></li>
-    </ul>
-    <h4>📦 Packing supplies</h4>
-    <ul class="lines ext" id="supplies"></ul>
-    <h4>🛠️ Extra services</h4>
-    <ul class="lines ext" id="services"></ul>
-    <h4>🧑‍🔧 Full packing service <small>we pack, packing time goes into your hours</small></h4>
-    <ul class="lines ext" id="packs"></ul>
-    <h4>📦 Packing material kits <small>you pack</small></h4>
-    <ul class="lines ext" id="kits"></ul>
-    <ul class="lines ext" id="oncall" hidden></ul>
-    <h4 id="excluded-head" hidden>🙋 You're moving these yourself</h4>
-    <ul class="lines ext" id="excluded"></ul>
-  </div>
-</section>
-
-<div class="bar" id="bar">
-  <div class="wrap">
-    <div class="nums">
-      <span>⏱️ <b id="bar-time">-</b></span>
-      <span>💪 <b id="bar-crew">2</b> movers</span>
-      <span class="p">💵 <b id="bar-price">-</b></span>
-    </div>
-    <button type="button" class="btn go" id="go" disabled>🧾 See my full estimate ➜</button>
-  </div>
-</div>
 
 <footer class="foot">
   <div class="wrap">
     <p><strong>Hercules Local Movers</strong> · Miami-Dade, Broward &amp; Palm Beach · <a href="tel:+17543542008">(754) 354-2008</a></p>
-    <p>Registered with the State of Florida as a Mover. Registration No. IM150012. USDOT 8486147. Licensed &amp; Insured.</p>
-    <p><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms and Conditions</a></p>
+    <p>Registered with the State of Florida as a Mover. Registration No. IM150012. USDOT 8486147.</p>
   </div>
 </footer>
 
 <script src="js/booking/quote-core.js"></script>
 <script src="js/booking/place-lookup.js"></script>
 <script src="js/booking/config.js"></script>
-<script src="js/booking/web3forms.js"></script>
 <script src="js/estimate/items.js"></script>
-<script src="js/estimate/minimap.js"></script>
-<script src="js/estimate/estimate.js"></script>
+<script src="js/photo-estimate.js"></script>
+<!-- Call taps are counted here, same as the rest of the site -->
+<script src="js/nav.js" defer></script>
 </body>
 </html>

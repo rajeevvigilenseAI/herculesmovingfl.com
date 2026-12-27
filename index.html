@@ -330,6 +330,7 @@
                             <p class="hq-error" id="hq-error-quote"></p>
                             <button type="submit" class="hq-submit hq-submit-main">Get my free estimate <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
                             <p class="hq-note hq-trust"><span>⭐ 5.0 on Google</span><span>💬 We text you right away</span><span>Free, no obligation</span></p>
+                            <a class="hq-photo-link" id="hq-photo-link" href="/estimate"><span aria-hidden="true">📷</span>&nbsp;Get a PDF estimate from photos</a>
                         </form>
 
                         <!-- Step 2: estimate + date/window -->
@@ -421,6 +422,22 @@
     new MutationObserver(sync).observe(step, { attributes: true, attributeFilter: ["class"] });
   });
   sync();
+
+  // "Get a PDF estimate from photos" opens /estimate with what is typed here
+  // already filled in. It goes through the tab's own storage, not the link.
+  document.getElementById("hq-photo-link").addEventListener("click", function () {
+    function val(id) { return document.getElementById(id).value.trim(); }
+    function place(id, stateId) {
+      var at = val(id), state = val(stateId).toUpperCase();
+      return at && state && !/\d{5}|,\s*[a-z]{2}\b/i.test(at) ? at + ", " + state : at;
+    }
+    var from = place("hqOriginCity", "hqOriginState"), to = place("hqDestCity", "hqDestState"), size = val("hqHomeSize");
+    if (!from && !to && !size) return;
+    try {
+      sessionStorage.setItem("hq_estimate_prefill", JSON.stringify({ from: from, to: to, size: size === "" ? undefined : Number(size) }));
+      sessionStorage.removeItem("hq_estimate");
+    } catch (e) { /* the page just opens empty */ }
+  });
 })();
 </script>
                 </div>
