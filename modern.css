@@ -3385,3 +3385,59 @@ header.site-header.sh-open .sh-burger span:nth-child(3) { top: 22px; transform: 
     background: #16a34a;
     color: #fff;
 }
+
+/* ------------------------------------------- text button, every page */
+
+/* Computers and tablets: a pill in the corner. It shows the number, because many
+   computers have nothing to send a text with. Phones have it in the bottom bar. */
+.text-fab {
+    position: fixed;
+    z-index: 900;
+    right: 22px;
+    bottom: 22px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 20px;
+    border-radius: 999px;
+    background: var(--hl-ink);
+    color: #fff !important;
+    font-size: 15px;
+    text-decoration: none !important;
+    box-shadow: 0 10px 28px rgba(11, 19, 36, .32);
+}
+
+.text-fab i { color: #ffb46b; font-size: 18px; }
+.text-fab b { font-family: var(--hl-display) !important; font-weight: 800; }
+.text-fab:hover { background: #1d2b4f; }
+.text-fab:focus-visible { outline: 3px solid var(--hl-brand); outline-offset: 2px; }
+
+.sh-text, .sh-lang { display: none; }
+a.sh-util-item { color: #fff !important; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 1099px) {
+    .sh-call.sh-text { display: flex; background: #fff; border: 2px solid var(--hl-ink); color: var(--hl-ink) !important; }
+    .sh-lang { display: block; padding: 12px 0 2px; color: var(--hl-ink) !important; font-weight: 700; text-align: center; text-decoration: underline !important; }
+}
+
+@media (max-width: 767px) {
+    .text-fab { display: none; }
+    .mobile-action-bar .mobile-call { flex: 1.25; gap: 6px; font-size: 16px; }
+    .mobile-action-bar .mobile-call .mc-num { display: none; }
+    .mobile-action-bar .mobile-text { flex: 1; background: var(--hl-ink); font-size: 16px; }
+    .mobile-action-bar .mobile-estimate { flex: 1.35; font-size: 15px; }
+}
+
+/* The longer footer list, in two columns everywhere (it already was on phones). */
+.footer .links { columns: 2; column-gap: 18px; }
+.footer .links li { break-inside: avoid; }
+
+/* Phones: the small moves and city pages started 4px off the left edge of the screen. */
+@media (max-width: 767px) {
+    .table-responsive > .small-move-prices > * > tr > * { white-space: normal !important; } /* the price column was off screen */
+    .hub-content > .container { width: auto !important; max-width: none; margin: 0 15px !important; padding: 0 18px !important; }
+}
+
+/* Spanish pages: calls are answered in English, so the call button says so. */
+.mobile-action-bar .mc-lang { display: inline-block; line-height: 1.1; }
+.mobile-action-bar .mc-lang small { display: block; font-size: 12px; font-weight: 600; color: #fff; }

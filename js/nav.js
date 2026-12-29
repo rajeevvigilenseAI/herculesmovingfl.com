@@ -181,6 +181,19 @@
 })();
 
 /*
+ * Text taps, counted in Google Analytics only (text_click). They are not sent to the ad
+ * pixel: opening the messages app is a weaker sign than a call, and would inflate its leads.
+ */
+(function () {
+  "use strict";
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest && e.target.closest('a[href^="sms:"]');
+    if (!link || typeof gtag !== "function") return;
+    gtag("event", "text_click", { link_location: String(link.className || "page").slice(0, 40), page_path: location.pathname });
+  }, true);
+})();
+
+/*
  * Call-tracking check for a real phone: open any page with ?calltest=1, tap a
  * call button, cancel or end the call, and come back. A panel lists what was
  * sent to the OpenAI pixel. Requests are sent normally, not blocked.

@@ -54,6 +54,7 @@ body.lp{margin:0;font-family:'Roboto Condensed','Open Sans',Arial,sans-serif;col
 .lp-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);font-family:Oswald,sans-serif;font-weight:700;font-size:1.25rem;white-space:nowrap}
 .lp-brand img{height:56px;width:auto}
 .lp-call{display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:999px;white-space:nowrap}
+.lp-textus{margin-left:auto;color:var(--navy);font-weight:700;white-space:nowrap}
 .lp-call:hover{background:var(--orange-d);color:#fff}
 @media(max-width:420px){.lp-top .wrap{height:60px;gap:8px}.lp-brand img{height:46px}.lp-call{padding:9px 13px;font-size:.98rem;gap:6px}}
 @media(max-width:350px){.lp-call{font-size:.86rem;padding:8px 10px}.lp-brand img{height:42px}.lp-pill{font-size:.72rem;letter-spacing:.3px;padding:6px 10px}}
@@ -156,6 +157,8 @@ body.lp{margin:0;font-family:'Roboto Condensed','Open Sans',Arial,sans-serif;col
   .lp-mbar a small{display:block;font-size:.78rem;font-weight:400;opacity:.9;margin-top:1px;letter-spacing:.2px}
   .lp-mbar .c1{background:var(--navy)}
   .lp-mbar .c2{background:var(--orange)}
+  .lp-mbar .c3{background:#1F5FA8;flex:.8}
+  .lp-textus{display:none}
 }
 
 /* Ranking + response-time proof band */
@@ -190,6 +193,7 @@ body.lp{margin:0;font-family:'Roboto Condensed','Open Sans',Arial,sans-serif;col
 <header class="lp-top">
   <div class="wrap">
     <a class="lp-brand" href="#estimate"><img src="images/hercules-logo.svg" alt="Hercules Local Movers logo" width="92" height="56"></a>
+    <a class="lp-textus" href="sms:+17543542008?&amp;body=Hi%2C%20I%27d%20like%20a%20moving%20quote."><i class="fas fa-comment-dots" aria-hidden="true"></i> Text us</a>
     <a class="lp-call js-call" href="tel:+17543542008"><i class="fas fa-phone"></i> <span class="num">(754) 354-2008</span></a>
   </div>
 </header>
@@ -437,6 +441,7 @@ body.lp{margin:0;font-family:'Roboto Condensed','Open Sans',Arial,sans-serif;col
 
 <nav class="lp-mbar" aria-label="Quick contact">
   <a class="c1 js-call" href="tel:+17543542008"><span><i class="fas fa-phone"></i> Call Now</span><small>(754) 354-2008</small></a>
+  <a class="c3" href="sms:+17543542008?&amp;body=Hi%2C%20I%27d%20like%20a%20moving%20quote."><span><i class="fas fa-comment-dots"></i> Text</span><small>We reply here</small></a>
   <a class="c2" href="#estimate"><span><i class="fas fa-calculator"></i> Free Quote</span><small>60 seconds</small></a>
 </nav>
 

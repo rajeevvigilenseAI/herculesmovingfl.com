@@ -43,7 +43,13 @@
     return node;
   }
   function money(n) { return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
-  function plural(n, word) { return n + " " + word + (n === 1 ? "" : "s"); }
+  /** The page's words. /es/cotizacion loads js/estimate/es.js first; in English every text is itself. */
+  function t(text, values) {
+    var found = window.HerculesText && window.HerculesText[text];
+    if (!found) (window.HerculesTextRules || []).some(function (rule) { if (rule[0].test(text)) found = text.replace(rule[0], rule[1]); return found; });
+    return (found || text).replace(/\{(\w+)\}/g, function (all, key) { return values && key in values ? values[key] : all; });
+  }
+  function plural(n, word) { return n + " " + t(word + (n === 1 ? "" : "s")); }
   function remember(value) {
     token = value;
     try { if (value) sessionStorage.setItem(KEY, value); else sessionStorage.removeItem(KEY); } catch (e) { /* private browsing */ }
@@ -55,12 +61,12 @@
     return fetch(API + path, options).then(function (res) {
       return res.json().catch(function () { return {}; }).then(function (data) {
         if (res.ok) return data;
-        var err = new Error(data.error || "That did not work. Please try again, or call us at 754-354-2008.");
+        var err = new Error(t(data.error || "That did not work. Please try again, or call us at 754-354-2008."));
         err.status = res.status;
         throw err;
       });
     }, function () {
-      throw new Error("No connection. Check your internet and try again, or call us at 754-354-2008.");
+      throw new Error(t("No connection. Check your internet and try again, or call us at 754-354-2008."));
     });
   }
   function post(path, body) {
@@ -80,8 +86,8 @@
     var at = STEPS.indexOf(name);
     $("progress").hidden = $("count").hidden = at < 0;
     $("progress").firstElementChild.style.width = ((at + 1) / STEPS.length) * 100 + "%";
-    $("count").textContent = "Step " + (at + 1) + " of " + STEPS.length;
-    if (name === "move") drawRooms();
+    $("count").textContent = t("Step {n} of {all}", { n: at + 1, all: STEPS.length });
+    if (name === "move") { drawPicker(); drawRooms(); }
     window.scrollTo(0, 0);
     var title = all("h2", panel(name)).filter(function (h) { return h.offsetParent; })[0];
     if (title) title.focus({ preventScroll: true });
@@ -163,10 +169,10 @@
   function getPrice() {
     fail("move");
     var r = route();
-    if (!r.from) return fail("move", "Please enter your pickup address.");
-    if (!r.to) return fail("move", "Please enter your drop-off address.");
-    if (r.size === null) return fail("move", "Please choose how much you are moving.");
-    busy(panel("move").querySelector("[type=submit]"), "Working it out…", function () {
+    if (!r.from) return fail("move", t("Please enter your pickup address."));
+    if (!r.to) return fail("move", t("Please enter your drop-off address."));
+    if (r.size === null) return fail("move", t("Please choose how much you are moving."));
+    busy(panel("move").querySelector("[type=submit]"), t("Working it out…"), function () {
       return post("/price", r).then(function (data) {
         drawPrice(data.price);
         show("price");
@@ -179,17 +185,17 @@
   function drawPrice(price) {
     $("price-box").hidden = !price;
     panel("price").querySelector("[data-call]").hidden = !!price;
-    $("price-next").textContent = price ? "Get my PDF estimate" : "Leave my details";
+    $("price-next").textContent = t(price ? "Get my PDF estimate" : "Leave my details");
     if (!price) return;
     $("price-total").textContent = money(price.total);
-    $("price-sub").textContent = plural(price.hours, "hour") + ", 2 movers and a truck, about " + plural(Math.max(1, price.miles), "mile");
+    $("price-sub").textContent = t("{hours}, 2 movers and a truck, about {miles}", { hours: plural(price.hours, "hour"), miles: plural(Math.max(1, price.miles), "mile") });
     var body = $("price-rows");
     body.textContent = "";
     price.rows.forEach(function (row) {
-      var detail = row.qty && row.rate ? row.qty + " at " + row.rate : row.qty || row.rate;
-      body.appendChild(el("tr", {}, [el("td", {}, [row.label, detail ? el("small", { textContent: detail }) : null]), el("td", { textContent: money(row.amount) })]));
+      var detail = row.qty && row.rate ? t("{qty} at {rate}", { qty: t(row.qty), rate: t(row.rate) }) : t(row.qty || row.rate);
+      body.appendChild(el("tr", {}, [el("td", {}, [t(row.label), detail ? el("small", { textContent: detail }) : null]), el("td", { textContent: money(row.amount) })]));
     });
-    body.appendChild(el("tr", { className: "sum" }, [el("td", { textContent: "Estimated total" }), el("td", { textContent: money(price.total) })]));
+    body.appendChild(el("tr", { className: "sum" }, [el("td", { textContent: t("Estimated total") }), el("td", { textContent: money(price.total) })]));
   }
 
   /* ------------------------------------------------- 3. the customer */
@@ -202,8 +208,10 @@
 
   function cameFrom() {
     var src = HB.leadSource ? HB.leadSource() : {};
-    return [src.utm_source, src.utm_campaign, src.utm_content].filter(Boolean).join(" / ") ||
+    var from = [src.utm_source, src.utm_campaign, src.utm_content].filter(Boolean).join(" / ") ||
       (src.fbclid ? "facebook" : src.gclid ? "google ads" : src.oppref ? "chatgpt ads" : "");
+    // The office sees this on the lead, so they know to answer in Spanish.
+    return document.documentElement.lang === "es" ? (from ? from + ", " : "") + "Spanish page" : from;
   }
 
   function sendContact() {
@@ -219,10 +227,11 @@
     };
     // Another phone number is another customer: never the estimate already begun.
     if (token && !known && c.phone !== sentPhone) startOver();
-    busy(panel("contact").querySelector("[type=submit]"), "Saving…", function () {
+    busy(panel("contact").querySelector("[type=submit]"), t("Saving…"), function () {
       return post("", Object.assign({ token: token }, route(), c)).then(function (data) {
         var isNew = !token;
         remember(data.token);
+        forgetPicked();
         sentPhone = c.phone;
         drawPrice(data.estimate.price);
         if (isNew && !fromQuoteForm && HB.trackConversion) {
@@ -250,6 +259,45 @@
     });
   }
 
+  /* ------------------------------------------- the item picker */
+
+  /** Shown for "A few items". The list of items is the only record: tiles read it and change it. */
+  function drawPicker() {
+    var picker = window.HerculesPicker;
+    $("few").hidden = !picker || sizeOf() !== 5;
+    if ($("few").hidden) return;
+    function row(it) { return items.filter(function (i) { return i.item === it.name; })[0]; }
+    picker.draw($("picker"), picker.LIST, function (it) { return row(it) ? count(row(it)) : 0; }, pickItem);
+  }
+
+  function pickItem(it, n) {
+    var now = items.filter(function (i) { return i.item === it.name; })[0];
+    if (!n) items = items.filter(function (i) { return i !== now; });
+    else if (now) { now.qty = String(n); now.own = true; }
+    else items.push({ item: it.name, qty: String(n), room: it.room, handling: "", unsure: false, own: true });
+  }
+
+  /** Items tapped on another page of the site: /estimate?items=sofa.2,fridge.1 */
+  function takePicked() {
+    var picker = window.HerculesPicker;
+    var picked = picker ? picker.read(new URLSearchParams(location.search).get("items")) : {};
+    if (!Object.keys(picked).length) return false;
+    all("#sizes input").forEach(function (i) { i.checked = i.value === "5"; });
+    picker.LIST.forEach(function (it) { if (picked[it.id]) pickItem(it, picked[it.id]); });
+    picker.CALL_FIRST.forEach(function (it) {
+      if (picked[it.id]) all("#specials input").forEach(function (i) { if (i.value === it.special) i.checked = true; });
+    });
+    return true;
+  }
+
+  /** Once saved or used, so a reload does not start over from the address. */
+  function forgetPicked() {
+    var at = new URL(location.href);
+    if (!at.searchParams.has("items")) return;
+    at.searchParams.delete("items");
+    history.replaceState(null, "", at.pathname + at.search + at.hash);
+  }
+
   function drawRooms() {
     var box = $("rooms");
     box.textContent = "";
@@ -257,8 +305,8 @@
       var n = shots.filter(function (s) { return s.room === room; }).length;
       var open = hasCamera && room === picking;
       var tile = el("button", { type: "button", className: (n ? "has" : "") + (open ? " open" : "") }, [
-        el("b", { textContent: ROOM_EMOJI[room] || "🛏️", "aria-hidden": "true" }), room,
-        el("small", { textContent: n ? plural(n, "photo") : "Add photos" })
+        el("b", { textContent: ROOM_EMOJI[room] || "🛏️", "aria-hidden": "true" }), t(room),
+        el("small", { textContent: n ? plural(n, "photo") : t("Add photos") })
       ]);
       if (hasCamera) tile.setAttribute("aria-expanded", String(open));
       tile.addEventListener("click", function () { tapRoom(room); });
@@ -285,15 +333,15 @@
   /** The two ways to add a photo of the tapped room. */
   function drawPick() {
     function way(id, text) {
-      var button = el("button", { type: "button", className: "btn" + (id === "take" ? "" : " ghost"), textContent: text, "aria-label": text.replace(/^\S+ /, "") + ", " + picking });
+      var button = el("button", { type: "button", className: "btn" + (id === "take" ? "" : " ghost"), textContent: text, "aria-label": text.replace(/^\S+ /, "") + ", " + t(picking) });
       button.addEventListener("click", function () { $(id).click(); });
       return button;
     }
-    return el("div", { className: "pick" }, [way("take", "📷 Take photo"), way("choose", "🖼️ Choose photos")]);
+    return el("div", { className: "pick" }, [way("take", "📷 " + t("Take photo")), way("choose", "🖼️ " + t("Choose photos"))]);
   }
 
   function drawShot(shot) {
-    var remove = el("button", { type: "button", className: "x", "aria-label": "Remove this photo of " + shot.room });
+    var remove = el("button", { type: "button", className: "x", "aria-label": t("Remove this photo of {room}", { room: t(shot.room) }) });
     remove.addEventListener("click", function () { removePhoto(shot); });
     var retry = null;
     if (shot.status === "error") {
@@ -301,23 +349,23 @@
       retry.addEventListener("click", function () { if (!shot.broken) { shot.status = "waiting"; upload(); } });
     }
     var saving = shot.status === "saving";
-    var img = el("img", { src: shot.src, alt: "Photo of " + shot.room });
+    var img = el("img", { src: shot.src, alt: t("Photo of {room}", { room: t(shot.room) }) });
     // A file this browser cannot show (some HEIC photos on a computer): say so now, not at the end.
     img.addEventListener("error", function () { if (shot.status === "waiting") { cannotOpen(shot); drawRooms(); } });
     return el("div", { className: "shot" + (saving ? " busy" : "") }, [
-      img, el("em", { textContent: shot.room }), retry, saving ? null : remove
+      img, el("em", { textContent: t(shot.room) }), retry, saving ? null : remove
     ]);
   }
 
   function cannotOpen(shot) {
     shot.status = "error";
     shot.broken = true;
-    shot.error = "This photo can't be opened. Remove it.";
+    shot.error = t("This photo can't be opened. Remove it.");
   }
 
   function addPhotos(room, files) {
     var picked = Array.prototype.slice.call(files || []), space = MAX_PHOTOS - shots.length;
-    $("photo-error").textContent = picked.length > space ? "You can add up to " + MAX_PHOTOS + " photos, so " + plural(picked.length - space, "photo") + " did not fit." : "";
+    $("photo-error").textContent = picked.length > space ? t("You can add up to {max} photos, so {left} did not fit.", { max: MAX_PHOTOS, left: plural(picked.length - space, "photo") }) : "";
     picked.slice(0, Math.max(0, space)).forEach(function (file) {
       shots.push({ id: "", room: room, src: URL.createObjectURL(file), status: "waiting" });
     });
@@ -344,7 +392,7 @@
       }, function (err) {
         if (err.cannotOpen) return cannotOpen(shot);
         shot.status = "error";
-        shot.error = err.status ? err.message : "Not saved. Tap to try again.";
+        shot.error = err.status ? err.message : t("Not saved. Tap to try again.");
       }).then(upload);
     });
     drawRooms();
@@ -354,7 +402,7 @@
   function uploadsDone() {
     var left = shots.filter(function (s) { return s.status === "waiting" || s.status === "saving"; }).length;
     if (!left) return Promise.resolve();
-    $("reading-text").textContent = "Saving " + plural(left, "photo") + "…";
+    $("reading-text").textContent = t("Saving {photos}…", { photos: plural(left, "photo") });
     return new Promise(function (resolve) { setTimeout(resolve, 300); }).then(uploadsDone);
   }
 
@@ -363,7 +411,7 @@
     remember("");
     known = false;
     $("who").hidden = false;
-    items = [];
+    items = items.filter(function (i) { return i.own; }); // what they tapped or typed here stays, like their photos
     shots = shots.filter(function (s) { return s.src.indexOf("blob:") === 0; });
     shots.forEach(function (s) { if (!s.broken) { s.id = ""; s.status = "waiting"; s.read = false; } });
     drawRooms();
@@ -403,15 +451,15 @@
     upload();
     uploadsDone().then(function () {
       var failed = shots.filter(function (s) { return s.status === "error"; }).length;
-      var lost = failed ? plural(failed, "photo") + " could not be saved. Go back to try again, or add those items here." : "";
+      var lost = failed ? t("{photos} could not be saved. Go back to try again, or add those items here.", { photos: plural(failed, "photo") }) : "";
       if (!shots.some(function (s) { return s.status === "saved" && !s.read; })) return drawItems(lost);
       return readPhotos(lost);
     });
   }
 
   function readPhotos(lost) {
-    var sorry = "We could not read your photos. Add your main items here, or go straight to your estimate.";
-    $("reading-text").textContent = "Listing what is in your photos. This can take a minute.";
+    var sorry = t("We could not read your photos. Add your main items here, or go straight to your estimate.");
+    $("reading-text").textContent = t("Listing what is in your photos. This can take a minute.");
     return post("/" + token + "/read").then(function (data) {
       return data.reading ? waitForList(Date.now() + READ_WAIT_MS) : call("/" + token).then(function (d) { return d.estimate; });
     }).then(function (estimate) {
@@ -455,7 +503,7 @@
   function drawItems(hint) {
     reading(false);
     $("list-hint").textContent = hint ||
-      (items.length ? "Check the list. Change the numbers, remove what stays, and add what is missing." : "Add your main items so they are on your estimate, or go straight to it.");
+      t(items.length ? "Check the list. Change the numbers, remove what stays, and add what is missing." : "Add your main items so they are on your estimate, or go straight to it.");
     var box = $("items");
     box.textContent = "";
     var order = ROOMS.concat("");
@@ -465,13 +513,13 @@
       if (!here.length) return;
       var total = here.reduce(function (n, i) { return n + count(i); }, 0);
       box.appendChild(el("div", { className: "group" }, [
-        el("h3", {}, [room || "Other things", el("span", { textContent: plural(total, "item") })]),
+        el("h3", {}, [t(room || "Other things"), el("span", { textContent: plural(total, "item") })]),
         el("ul", {}, here.map(drawItem))
       ]));
     });
     var pick = $("add-room"), was = pick.value;
     pick.textContent = "";
-    rooms().forEach(function (room) { pick.appendChild(el("option", { textContent: room })); });
+    rooms().forEach(function (room) { pick.appendChild(el("option", { value: room, textContent: t(room) })); });
     if (was) pick.value = was;
   }
 
@@ -482,16 +530,16 @@
 
   function drawItem(item) {
     function set(n) { item.qty = String(n); item.unsure = false; item.own = true; drawItems(); }
-    var less = el("button", { type: "button", textContent: "−", disabled: count(item) < 2, "aria-label": "One less " + item.item });
-    var more = el("button", { type: "button", textContent: "+", "aria-label": "One more " + item.item });
-    var drop = el("button", { type: "button", className: "drop", textContent: "×", "aria-label": "Remove " + item.item });
+    var less = el("button", { type: "button", textContent: "−", disabled: count(item) < 2, "aria-label": t("One less") + ": " + t(item.item) });
+    var more = el("button", { type: "button", textContent: "+", "aria-label": t("One more") + ": " + t(item.item) });
+    var drop = el("button", { type: "button", className: "drop", textContent: "×", "aria-label": t("Remove") + ": " + t(item.item) });
     less.addEventListener("click", function () { set(count(item) - 1); });
     more.addEventListener("click", function () { set(Math.min(999, count(item) + 1)); });
     drop.addEventListener("click", function () { items = items.filter(function (i) { return i !== item; }); drawItems(); });
     return el("li", {}, [
       el("span", { className: "emo", textContent: emojiFor(item.item), "aria-hidden": "true" }),
-      el("span", { className: "name" }, [item.item,
-        doubtful(item) ? el("small", { className: "unsure", textContent: "Please check this one" }) : item.handling ? el("small", { textContent: item.handling }) : null]),
+      el("span", { className: "name" }, [t(item.item),
+        doubtful(item) ? el("small", { className: "unsure", textContent: t("Please check this one") }) : item.handling ? el("small", { textContent: t(item.handling) }) : null]),
       el("span", { className: "qty" }, [less, el("output", { textContent: String(count(item)) }), more]),
       drop
     ]);
@@ -500,7 +548,9 @@
   function addItem() {
     var name = $("add-item").value.trim();
     if (!name) return;
-    items.push({ item: name, qty: "1", room: $("add-room").value, handling: "", unsure: false, own: true });
+    // The office reads English: a name picked from our own list goes back to it.
+    var known = CATALOG.filter(function (it) { return t(it.name).toLowerCase() === name.toLowerCase(); })[0];
+    items.push({ item: known ? known.name : name, qty: "1", room: $("add-room").value, handling: "", unsure: false, own: true });
     $("add-item").value = "";
     drawItems();
     $("add-item").focus();
@@ -508,7 +558,7 @@
 
   function finish() {
     fail("items");
-    busy($("finish"), "Making your PDF…", function () {
+    busy($("finish"), t("Making your PDF…"), function () {
       return post("/" + token + "/finish", { items: items }).then(function (data) {
         // The server also adds what was ticked at the start.
         items = data.estimate.items;
@@ -523,7 +573,7 @@
     panel("done").querySelector("[data-call]").hidden = estimate.hasPdf;
     if (!estimate.hasPdf) return;
     $("done-total").textContent = money(estimate.price.total);
-    $("done-sub").textContent = "Service charge included." + (emailed ? " We emailed you the PDF too." : "");
+    $("done-sub").textContent = t("Service charge included.") + (emailed ? " " + t("We emailed you the PDF too.") : "");
     $("pdf").href = API + "/" + token + "/pdf";
     $("deposit").href = API + "/" + token + "/deposit";
   }
@@ -549,12 +599,14 @@
       var e = data.estimate;
       known = e.known || !!e.move;
       $("who").hidden = known;
-      if (known) $("email-hint").textContent = "(optional, we send the PDF here)";
-      if (!e.move) { fillMove(data.prefill || {}); return show("move"); }
+      if (known) $("email-hint").textContent = t("(optional, we send the PDF here)");
+      if (!e.move) { fillMove(data.prefill || {}); takePicked(); return show("move"); }
       fillMove(e.move);
       drawPrice(e.price);
       shots = e.photos.map(function (p) { return { id: p.id, room: p.room, src: API + "/" + token + "/photos/" + p.id, status: "saved", read: e.items.length > 0 }; });
       items = e.items;
+      // Back with new taps from the small moves page: those come before the estimate already made.
+      if (takePicked()) { forgetPicked(); return show("move"); }
       if (e.finished) { drawDone(e, false); drawItems(); return show("done"); }
       openList();
     }, function (err) {
@@ -579,13 +631,13 @@
   ["from", "to"].forEach(function (end) {
     $(end + "-access").addEventListener("change", function () { $(end + "-flights-row").hidden = this.value !== "stairs"; });
   });
-  CATALOG.forEach(function (it) { $("item-names").appendChild(el("option", { value: it.name })); });
+  CATALOG.forEach(function (it) { $("item-names").appendChild(el("option", { value: t(it.name) })); });
   $("date").min = today();
   panel("move").addEventListener("submit", function (e) { e.preventDefault(); getPrice(); });
   panel("contact").addEventListener("submit", function (e) { e.preventDefault(); sendContact(); });
   $("add").addEventListener("submit", function (e) { e.preventDefault(); addItem(); });
-  $("sizes").addEventListener("change", drawRooms);
-  if (hasCamera) $("photo-how").textContent = "Tap a room, then take a photo or choose one you have.";
+  $("sizes").addEventListener("change", function () { drawPicker(); drawRooms(); });
+  if (hasCamera) $("photo-how").textContent = t("Tap a room, then take a photo or choose one you have.");
   ["take", "choose"].forEach(function (id) {
     $(id).addEventListener("change", function () {
       addPhotos(picking, this.files);
@@ -600,5 +652,5 @@
   try { token = sessionStorage.getItem(KEY) || ""; } catch (e) { /* private browsing */ }
   token = token || window.HerculesEstimateToken || "";
   if (token) resume();
-  else { takePrefill(); show("move"); }
+  else { takePrefill(); takePicked(); show("move"); }
 })();

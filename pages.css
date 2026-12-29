@@ -1,0 +1,113 @@
+/* The About, Reviews, partner and Spanish pages. Loaded after modern.css and uses its colours
+   and its .hl- sections; everything here starts with .pg- */
+
+.pg { background: #fff; }
+.pg p:not(.hl-eyebrow), .pg li, .pg dd { font-size: 17px; line-height: 1.65; }
+
+.pg h2 {
+    margin: 0 0 14px !important;
+    color: var(--hl-ink) !important;
+    font-size: clamp(26px, 2.8vw, 36px) !important;
+    font-weight: 800 !important;
+    line-height: 1.18 !important;
+    text-align: left;
+    text-transform: none;
+}
+
+/* top of the page: words left, photo right */
+.pg-hero {
+    background: radial-gradient(700px 380px at 0% 0%, rgba(255, 122, 0, .3), transparent 62%), linear-gradient(135deg, #0b1324 0%, #1d2b4f 100%);
+    color: #fff;
+}
+
+.pg-hero-in { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; padding-top: 56px; padding-bottom: 56px; }
+.pg-hero h1 { margin: 0 0 14px !important; color: #fff !important; font-size: clamp(32px, 4vw, 50px) !important; font-weight: 800 !important; line-height: 1.1 !important; text-align: left !important; }
+.pg-hero p:not(.hl-eyebrow) { margin: 0 0 24px !important; max-width: 34em; color: rgba(255, 255, 255, .88) !important; font-size: 18px !important; text-align: left; }
+.pg-hero img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 20px; box-shadow: 0 24px 50px rgba(0, 0, 0, .35); }
+.pg-hero figure { margin: 0; }
+.pg-hero figcaption { margin-top: 8px; color: rgba(255, 255, 255, .72); font-size: 13px; }
+.pg-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.pg-hero p.pg-reg:not(.hl-eyebrow) { margin: 20px 0 0 !important; color: rgba(255, 255, 255, .72) !important; font-size: 14px !important; }
+
+.pg-sec { padding: 60px 0; }
+.pg-sec.tint { background: linear-gradient(180deg, #fff8f1 0%, #fff 100%); }
+.pg-lead { max-width: 44em; margin: 0 0 26px !important; color: var(--hl-muted); }
+
+/* what they can count on: a ruled list, two across */
+.pg-points { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; margin: 0; }
+.pg-points > div { padding: 20px 0; border-top: 1px solid var(--hl-line); }
+.pg-points dt { margin-bottom: 4px; color: var(--hl-ink); font-family: var(--hl-display) !important; font-size: 19px; font-weight: 800; }
+.pg-points dd { margin: 0; }
+
+/* photo beside text */
+.pg-split { display: grid; grid-template-columns: 1fr 1.1fr; gap: 44px; align-items: center; }
+.pg-split img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; }
+.pg-split ul, .pg-split ol { margin: 0; padding-left: 22px; }
+.pg-split li { padding: 4px 0; }
+
+/* the company's details, ready to copy into a vendor list */
+.pg-vendor { display: grid; grid-template-columns: 1fr 1.25fr; gap: 36px; align-items: start; padding: 32px; border: 1px solid #ffe1c4; border-radius: 22px; background: #fff; box-shadow: var(--hl-shadow); }
+.pg-facts { width: 100%; border-collapse: collapse; font-size: 16px; }
+.pg-facts th, .pg-facts td { padding: 11px 0; border-top: 1px solid var(--hl-line); text-align: left; vertical-align: top; line-height: 1.5; }
+.pg-facts tr:first-child > * { border-top: 0; }
+.pg-facts th { width: 38%; padding-right: 14px; color: var(--hl-muted); font-weight: 600; }
+.pg-facts td { color: var(--hl-ink); font-weight: 600; overflow-wrap: anywhere; }
+.pg-facts a, .pg-link { color: #b84900 !important; text-decoration: underline !important; text-underline-offset: 3px; }
+.pg-copy { min-height: 46px; margin-top: 14px; padding: 10px 18px; border: 2px solid var(--hl-ink); border-radius: 12px; background: #fff; color: var(--hl-ink); font-weight: 800; cursor: pointer; }
+.pg-copy:hover { background: var(--hl-ink); color: #fff; }
+
+/* reviews */
+.pg-scores { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.pg-score { display: flex; flex-direction: column; align-items: flex-start; padding: 26px; border: 1px solid var(--hl-line); border-radius: 20px; background: #fff; box-shadow: var(--hl-shadow); }
+.pg-score b { color: var(--hl-ink); font-family: var(--hl-display) !important; font-size: 46px; font-weight: 800; line-height: 1.1; }
+.pg-score .stars { color: #ffb400; font-size: 34px; }
+.pg-score p { margin: 6px 0 16px !important; }
+.pg-score .hl-btn-ghost { margin-top: auto; }
+.pg-quotes { columns: 3; column-gap: 18px; }
+.pg-quotes figure { break-inside: avoid; margin: 0 0 18px; padding: 20px; border: 1px solid var(--hl-line); border-radius: 16px; background: #fff; }
+.pg-quotes blockquote { margin: 0 0 10px !important; padding: 0 !important; border: 0 !important; color: var(--hl-ink) !important; font-size: 16px !important; line-height: 1.6 !important; }
+.pg-quotes figcaption { color: var(--hl-muted); font-size: 14px; }
+.pg-quotes figcaption b { color: var(--hl-ink); }
+
+/* cards that open a service page */
+.pg .hl-services h2, .pg .hl-faq h2 { text-align: center; }
+.pg .hl-final h2 { color: #fff !important; font-size: clamp(24px, 2.6vw, 34px) !important; }
+.pg .hl-final { padding-top: 60px; }
+.pg-price { width: 100%; max-width: 640px; margin: 0 0 14px; border-collapse: collapse; }
+.pg-price th, .pg-price td { padding: 13px 10px 13px 0; border-top: 1px solid var(--hl-line); font-size: 17px; text-align: left; }
+.pg-price thead th { border-top: 0; color: var(--hl-muted); font-size: 14px; }
+.pg-price td:last-child, .pg-price th:last-child { padding-right: 0; text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 991px) {
+    .pg-hero-in, .pg-split, .pg-vendor { grid-template-columns: 1fr; gap: 26px; }
+    .pg-hero-in { padding-top: 34px; padding-bottom: 40px; }
+    .pg-points { grid-template-columns: 1fr; }
+    .pg-quotes { columns: 2; }
+}
+
+@media (max-width: 600px) {
+    .pg-sec { padding: 42px 0; }
+    .pg-hero .hl-btn-primary, .pg-hero .hl-btn-light { flex: 1 1 auto; justify-content: center; }
+    .pg-vendor { padding: 22px 18px; }
+    .pg-scores { grid-template-columns: 1fr; }
+    .pg-quotes { columns: 1; }
+    .pg-facts th { width: 36%; }
+}
+
+/* the item picker: a tile adds one, then shows how many */
+.picker { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+@media (max-width: 520px) { .picker { grid-template-columns: repeat(3, 1fr); } }
+.pick-tile { position: relative; display: flex; flex-direction: column; min-height: 92px; border: 1px solid #B9C3D0; border-radius: 10px; background: #fff; overflow: hidden; }
+.pick-tile.on { border-color: #C95F0B; background: #FFF3E8; box-shadow: inset 0 0 0 1px #C95F0B; }
+.pick-tile button { margin: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.pick-main { flex: 1; width: 100%; padding: 10px 4px 8px; line-height: 1.25; text-align: center; }
+.pick-main b { display: block; font-size: 24px; line-height: 1.25; }
+.pick-count { display: grid; grid-template-columns: minmax(40px, 1fr) auto minmax(40px, 1fr); align-items: center; border-top: 1px solid #F3CBA5; }
+.pick-count button { min-height: 44px; padding: 0; color: #13294B; font: 700 21px/1 Arial, sans-serif; }
+.pick-count output { min-width: 18px; font-weight: 700; font-variant-numeric: tabular-nums; text-align: center; }
+.pick-tile button:focus-visible { outline: 3px solid rgba(240, 127, 34, .6); outline-offset: -3px; }
+.pg-picker { max-width: 860px; margin: 0 auto; }
+@media (min-width: 768px) { 
+    .pg-picker.picker { grid-template-columns: repeat(5, 1fr); } }
+.pg-picker-go { margin: 18px 0 34px !important; }
+.pg-picker-go a { color: #fff !important; }

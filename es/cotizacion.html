@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<!-- The Spanish copy of /estimate. Same steps and the same script; its words are here and in js/estimate/es.js. Change both pages together. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<!-- A link our office sent carries a private key after "#t=". Taken out of the address before any
+     ad or analytics tag below can see it. Keep this first. -->
+<script>
+(function () {
+  var m = /[#&]t=([a-f0-9]{32})/.exec(location.hash);
+  if (!m) return;
+  try { sessionStorage.setItem("hq_estimate", m[1]); } catch (e) { window.HerculesEstimateToken = m[1]; }
+  history.replaceState(null, "", location.pathname + location.search);
+})();
+</script>
+<!-- OpenAI Ads pixel -->
+<script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f)}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"YLUkK38NyaoC8sNnu2AXGe",debug:false});</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KN18M4EST2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-KN18M4EST2');
+</script>
+<!-- Separate phone number for ChatGPT ad visitors -->
+<script src="/js/ad-phone.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cotización de mudanza en línea, con PDF | Hercules</title>
+<meta name="description" content="Vea el precio de su mudanza en el sur de Florida en un minuto. Agregue fotos, revise la lista y descargue su cotización en PDF.">
+<link rel="canonical" href="https://herculesmovingfl.com/es/cotizacion">
+<link rel="alternate" hreflang="en" href="https://herculesmovingfl.com/estimate">
+<link rel="alternate" hreflang="es" href="https://herculesmovingfl.com/es/cotizacion">
+<link rel="alternate" hreflang="x-default" href="https://herculesmovingfl.com/estimate">
+<meta property="og:title" content="Cotización de mudanza en línea, con PDF | Hercules">
+<meta property="og:description" content="Vea el precio de su mudanza en un minuto, agregue fotos y descargue su cotización en PDF.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://herculesmovingfl.com/es/cotizacion">
+<meta property="og:image" content="https://herculesmovingfl.com/images/hercules-share.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/hercules-icon.png">
+<link rel="apple-touch-icon" href="/images/hercules-icon.png">
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.5.0/css/all.css" integrity="sha384-B4dIYHKNBt8Bc12p+WXckhzcICo0wtJAoU8YZTY5qE0Id1GSseTk6S+L3BlXeVIU" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css?family=Roboto+Condensed:400,700|Oswald:500,600,700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/photo-estimate.css">
+<!-- Meta Pixel: Hercules Direct (Regal Lifestyle LLC) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1082695464638906');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1082695464638906&ev=PageView&noscript=1"></noscript>
+
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/es/"><img src="/images/hercules-logo.svg" alt="Hercules Local Movers" width="92" height="56"></a>
+    <a class="call text" href="sms:+17543542008?&amp;body=Hola%2C%20quisiera%20una%20cotizaci%C3%B3n%20de%20mudanza."><i class="fas fa-comment-dots" aria-hidden="true"></i> En español</a>
+    <a class="call" href="tel:+17543542008"><i class="fas fa-phone" aria-hidden="true"></i> (754) 354-2008</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro" id="intro">
+    <h1>Su cotización de mudanza, con PDF</h1>
+    <p>Cuéntenos de su mudanza, agregue fotos de los cuartos y vea su precio.</p>
+  </div>
+
+  <div class="card" id="card">
+    <div class="progress" id="progress" aria-hidden="true"><i></i></div>
+    <p class="count" id="count" aria-live="polite">Paso 1 de 4</p>
+    <p class="loading" id="loading" hidden>Cargando su cotización…</p>
+
+    <!-- 1. The move -->
+    <form class="step" id="step-move" novalidate>
+      <h2 tabindex="-1">Su mudanza</h2>
+      <div class="place">
+        <div><label for="from">Dirección de salida</label><input id="from" placeholder="Calle y ciudad, o código postal" autocomplete="off"></div>
+        <div><label for="from-access">Acceso</label><select id="from-access"><option value="ground">Planta baja</option><option value="elevator">Ascensor</option><option value="stairs">Escaleras</option></select></div>
+        <div class="flights" id="from-flights-row" hidden><label for="from-flights">Tramos de escalera en la salida</label><input id="from-flights" type="number" inputmode="numeric" min="1" max="20" value="2"><small>Un piso suele tener 2 tramos.</small></div>
+      </div>
+      <div class="place">
+        <div><label for="to">Dirección de llegada</label><input id="to" placeholder="Calle y ciudad, o código postal" autocomplete="off"></div>
+        <div><label for="to-access">Acceso</label><select id="to-access"><option value="ground">Planta baja</option><option value="elevator">Ascensor</option><option value="stairs">Escaleras</option></select></div>
+        <div class="flights" id="to-flights-row" hidden><label for="to-flights">Tramos de escalera en la llegada</label><input id="to-flights" type="number" inputmode="numeric" min="1" max="20" value="2"><small>Un piso suele tener 2 tramos.</small></div>
+      </div>
+      <fieldset>
+        <legend>¿Cuánto va a mover?</legend>
+        <div class="tiles" id="sizes">
+          <label><input type="radio" name="size" value="5"><span><b aria-hidden="true">📦</b>Pocas cosas</span></label>
+          <label><input type="radio" name="size" value="0"><span><b aria-hidden="true">🛋️</b>Estudio</span></label>
+          <label><input type="radio" name="size" value="1"><span><b aria-hidden="true">🛏️</b>1 habitación</span></label>
+          <label><input type="radio" name="size" value="2"><span><b aria-hidden="true">🏠</b>2 habitaciones</span></label>
+          <label><input type="radio" name="size" value="3"><span><b aria-hidden="true">🏡</b>3 habitaciones</span></label>
+          <label><input type="radio" name="size" value="4"><span><b aria-hidden="true">🏘️</b>4 o más</span></label>
+        </div>
+      </fieldset>
+      <fieldset id="few" hidden>
+        <legend>¿Qué cosas son? <small>Toque para agregar</small></legend>
+        <div id="picker"></div>
+        <p class="sub hint after">¿Algo más? Puede agregarlo en el último paso.</p>
+      </fieldset>
+      <fieldset>
+        <legend>Agregue fotos de los cuartos <small>Opcional</small></legend>
+        <p class="sub hint"><span id="photo-how">Toque un cuarto.</span> Con una o dos fotos amplias de cada uno basta, y nosotros hacemos la lista.</p>
+        <div class="tiles" id="rooms"></div>
+        <input type="file" id="take" accept="image/*" capture="environment" hidden>
+        <input type="file" id="choose" accept="image/*" multiple hidden>
+        <div class="shots" id="shots"></div>
+        <p class="error" id="photo-error" role="alert"></p>
+      </fieldset>
+      <fieldset>
+        <legend>¿Lleva algo de esto? <small>Si no, déjelo en blanco</small></legend>
+        <div class="tiles" id="specials">
+          <label><input type="checkbox" value="safe"><span><b aria-hidden="true">🔒</b>Caja fuerte</span></label>
+          <label><input type="checkbox" value="piano"><span><b aria-hidden="true">🎹</b>Piano</span></label>
+          <label><input type="checkbox" value="pool table"><span><b aria-hidden="true">🎱</b>Mesa de billar</span></label>
+        </div>
+      </fieldset>
+      <p class="error" data-error role="alert"></p>
+      <div class="nav"><button class="btn" type="submit">Ver mi precio</button></div>
+    </form>
+
+    <!-- 2. The price -->
+    <div class="step" id="step-price" hidden>
+      <div id="price-box">
+        <h2 tabindex="-1">Su precio estimado</h2>
+        <p class="total" id="price-total"></p>
+        <p class="sub" id="price-sub"></p>
+        <table class="rows"><tbody id="price-rows"></tbody></table>
+        <p class="fine">La cuenta final es por las horas, escaleras y cosas reales del día. Pagar con tarjeta suma 3.7%.</p>
+      </div>
+      <div class="callus" data-call hidden>
+        <h2 tabindex="-1">Hablemos de esta mudanza</h2>
+        <p>Envíenos un mensaje de texto al <a href="sms:+17543542008?&amp;body=Hola%2C%20quisiera%20una%20cotizaci%C3%B3n%20de%20mudanza.">754-354-2008</a> y confirmamos su precio.</p>
+        <a class="btn" href="sms:+17543542008?&amp;body=Hola%2C%20quisiera%20una%20cotizaci%C3%B3n%20de%20mudanza.">Escribir al 754-354-2008</a>
+        <p class="sub">O deje sus datos y le escribimos. Las llamadas son en inglés.</p>
+      </div>
+      <div class="nav"><button class="btn ghost" type="button" data-go="move">Atrás</button><button class="btn" type="button" data-go="contact" id="price-next">Recibir mi cotización en PDF</button></div>
+    </div>
+
+    <!-- 3. The customer -->
+    <form class="step" id="step-contact" novalidate hidden>
+      <h2 tabindex="-1">Sus datos</h2>
+      <label for="date">Fecha de la mudanza</label>
+      <input id="date" type="date">
+      <label class="check"><input id="flexible" type="checkbox"> Mi fecha es flexible</label>
+      <div id="who">
+        <label for="name">Nombre</label>
+        <input id="name" autocomplete="name">
+        <label for="phone">Celular</label>
+        <input id="phone" type="tel" inputmode="tel" autocomplete="tel">
+      </div>
+      <label for="email">Correo electrónico <small id="email-hint">(aquí enviamos el PDF)</small></label>
+      <input id="email" type="email" autocomplete="email">
+      <input class="trap" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="fine">Al continuar, acepta que Hercules Local Movers lo llame o le envíe mensajes de texto sobre su mudanza. Pueden aplicar tarifas de mensajes y datos. Responda STOP para dejar de recibirlos. Vea nuestros <a href="/terms.html" target="_blank" rel="noopener">términos</a> y la <a href="/privacy.html" target="_blank" rel="noopener">política de privacidad</a> (en inglés).</p>
+      <p class="error" data-error role="alert"></p>
+      <div class="nav"><button class="btn ghost" type="button" data-go="price">Atrás</button><button class="btn" type="submit">Continuar</button></div>
+    </form>
+
+    <!-- 4. The list -->
+    <div class="step" id="step-items" hidden>
+      <h2 tabindex="-1">Lo que va a mover</h2>
+      <div class="reading" id="reading" hidden role="status"><i aria-hidden="true"></i><p id="reading-text"></p></div>
+      <div id="list">
+        <p class="sub" id="list-hint"></p>
+        <div id="items"></div>
+        <form class="add" id="add" novalidate>
+          <label for="add-item">Agregar algo</label>
+          <div><input id="add-item" list="item-names" placeholder="Sofá, cama, cajas" autocomplete="off"><select id="add-room" aria-label="Cuarto"></select><button class="btn ghost" type="submit">Agregar</button></div>
+          <datalist id="item-names"></datalist>
+        </form>
+        <p class="error" data-error role="alert"></p>
+        <div class="nav"><button class="btn ghost" type="button" data-go="move">Atrás</button><button class="btn" type="button" id="finish">Recibir mi cotización en PDF</button></div>
+      </div>
+    </div>
+
+    <!-- Done -->
+    <div class="step" id="step-done" hidden>
+      <div id="done-pdf">
+        <h2 tabindex="-1">Su cotización está lista</h2>
+        <p class="total" id="done-total"></p>
+        <p class="sub" id="done-sub"></p>
+        <div class="stack">
+          <a class="btn" id="pdf" target="_blank" rel="noopener">Descargar mi cotización en PDF</a>
+          <a class="btn ghost" id="deposit">Apartar mi fecha: depósito de $50</a>
+        </div>
+        <p class="fine">El depósito se descuenta de su cuenta final. Se suma un cargo de tarjeta del 3.7% al pagar. El PDF y la página de pago están en inglés.</p>
+      </div>
+      <div class="callus" data-call hidden>
+        <h2 tabindex="-1">Ya tenemos su lista</h2>
+        <p>Envíenos un mensaje de texto al <a href="sms:+17543542008?&amp;body=Hola%2C%20quisiera%20una%20cotizaci%C3%B3n%20de%20mudanza.">754-354-2008</a> y confirmamos su precio.</p>
+        <a class="btn" href="sms:+17543542008?&amp;body=Hola%2C%20quisiera%20una%20cotizaci%C3%B3n%20de%20mudanza.">Escribir al 754-354-2008</a>
+      </div>
+      <p class="change">¿Algo está mal? <button type="button" data-go="items">Cambiar mi lista</button> o <button type="button" data-go="move">cambiar mi mudanza</button>.</p>
+    </div>
+  </div>
+  <noscript><p class="card">Esta página necesita JavaScript. Envíenos un mensaje de texto al (754) 354-2008.</p></noscript>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><strong>Hercules Local Movers</strong> · Miami-Dade, Broward y Palm Beach · Llamadas en inglés: <a href="tel:+17543542008">(754) 354-2008</a></p>
+    <p><a href="/estimate" hreflang="en" lang="en">English</a></p>
+    <p>Registrada en el Estado de Florida como empresa de mudanzas. Fla. Mover Reg. No. IM150012. USDOT 8486147.</p>
+  </div>
+</footer>
+
+<script src="/js/booking/quote-core.js"></script>
+<script src="/js/booking/place-lookup.js"></script>
+<script src="/js/booking/config.js"></script>
+<script src="/js/estimate/items.js"></script>
+<script src="/js/estimate/es.js"></script>
+<script src="/js/item-picker.js"></script>
+<script src="/js/photo-estimate.js"></script>
+<!-- Call taps are counted here, same as the rest of the site -->
+<script src="/js/nav.js" defer></script>
+</body>
+</html>

@@ -29,6 +29,9 @@
 <title>Moving Estimate From Photos, With a PDF | Hercules Local Movers</title>
 <meta name="description" content="See your South Florida moving price in a minute. Add photos of your rooms, check the item list, and download your estimate as a PDF.">
 <link rel="canonical" href="https://herculesmovingfl.com/estimate">
+<link rel="alternate" hreflang="en" href="https://herculesmovingfl.com/estimate">
+<link rel="alternate" hreflang="es" href="https://herculesmovingfl.com/es/cotizacion">
+<link rel="alternate" hreflang="x-default" href="https://herculesmovingfl.com/estimate">
 <meta property="og:title" content="Moving Estimate From Photos, With a PDF | Hercules Local Movers">
 <meta property="og:description" content="See your moving price in a minute, add photos of your rooms, and download your estimate as a PDF.">
 <meta property="og:type" content="website">
@@ -58,6 +61,7 @@ fbq('track','PageView');
 <header class="top">
   <div class="wrap">
     <a class="brand" href="/"><img src="images/hercules-logo.svg" alt="Hercules Local Movers" width="92" height="56"></a>
+    <a class="call text" href="sms:+17543542008?&amp;body=Hi%2C%20I%27d%20like%20a%20moving%20quote."><i class="fas fa-comment-dots" aria-hidden="true"></i> Text</a>
     <a class="call" href="tel:+17543542008"><i class="fas fa-phone" aria-hidden="true"></i> (754) 354-2008</a>
   </div>
 </header>
@@ -96,6 +100,11 @@ fbq('track','PageView');
           <label><input type="radio" name="size" value="3"><span><b aria-hidden="true">🏡</b>3 bedrooms</span></label>
           <label><input type="radio" name="size" value="4"><span><b aria-hidden="true">🏘️</b>4+ bedrooms</span></label>
         </div>
+      </fieldset>
+      <fieldset id="few" hidden>
+        <legend>What are the items? <small>Tap to add</small></legend>
+        <div id="picker"></div>
+        <p class="sub hint after">Something else? You can add it on the last step.</p>
       </fieldset>
       <fieldset>
         <legend>Add photos of your rooms <small>Optional</small></legend>
@@ -199,6 +208,7 @@ fbq('track','PageView');
 <footer class="foot">
   <div class="wrap">
     <p><strong>Hercules Local Movers</strong> · Miami-Dade, Broward &amp; Palm Beach · <a href="tel:+17543542008">(754) 354-2008</a></p>
+    <p><a href="/es/cotizacion" hreflang="es" lang="es">Español</a></p>
     <p>Registered with the State of Florida as a Mover. Registration No. IM150012. USDOT 8486147.</p>
   </div>
 </footer>
@@ -207,6 +217,7 @@ fbq('track','PageView');
 <script src="js/booking/place-lookup.js"></script>
 <script src="js/booking/config.js"></script>
 <script src="js/estimate/items.js"></script>
+<script src="js/item-picker.js"></script>
 <script src="js/photo-estimate.js"></script>
 <!-- Call taps are counted here, same as the rest of the site -->
 <script src="js/nav.js" defer></script>
