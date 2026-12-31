@@ -868,6 +868,11 @@ body.lp{margin:0;font-family:'Roboto Condensed','Open Sans',Arial,sans-serif;col
     btn.textContent = "Sending…";
 
     function lead() {
+      // Which ad this came from, straight to the CRM: the email drops the tags.
+      try {
+        if (Object.keys(src).length) navigator.sendBeacon("https://hercules-local-movers-platform.vercel.app/api/lead-source",
+          JSON.stringify({ phone: ph, reference: ref, page: location.pathname, tags: src }));
+      } catch (e) {}
       track("track", "Lead", { content_name: "Quote request", content_category: data.moveType || "" }, { eventID: ref });
       if (window.HerculesAds) window.HerculesAds.identify({ email: em, phone: ph, firstName: fn, lastName: ln });
       if (typeof oaiq === "function") oaiq("measure", "lead_created", { type: "customer_action" }, { event_id: ref });

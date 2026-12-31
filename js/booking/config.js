@@ -94,6 +94,23 @@ window.HerculesBooking.leadSource = (function () {
   };
 })();
 
+// Tells the CRM which ad a customer came from when they send a form, so the
+// office can see which ads bring booked moves. The form's own email drops the
+// tags. Nothing is sent for a visitor who did not come from a tagged link.
+window.HerculesBooking.reportSource = function (phone, reference) {
+  try {
+    var src = window.HerculesBooking.leadSource();
+    var crm = window.HerculesBooking.config.crmUrl;
+    if (!crm || !phone || !Object.keys(src).length || !navigator.sendBeacon) return;
+    navigator.sendBeacon(crm + "/api/lead-source", JSON.stringify({
+      phone: String(phone),
+      reference: reference ? String(reference) : "",
+      page: window.location.pathname,
+      tags: src
+    }));
+  } catch (e) {}
+};
+
 // Fires the Meta Pixel "Lead" (on pages that load the pixel), the OpenAI Ads
 // lead_created event, the GA4 generate_lead event and, when configured, the
 // Google Ads "Request quote" conversion after a successful reservation. Each
@@ -102,6 +119,7 @@ window.HerculesBooking.trackConversion = function (result, contact) {
   var cfg = window.HerculesBooking.config;
   var reference = result && result.reference ? String(result.reference) : undefined;
   var value = result && result.estimatedPrice != null ? Number(result.estimatedPrice) || 0 : undefined;
+  if (contact) window.HerculesBooking.reportSource(contact.phone, reference);
   if (typeof fbq === "function") {
     var leadData = { currency: "USD", content_name: "Move reservation" };
     if (value != null) leadData.value = value;

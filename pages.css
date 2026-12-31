@@ -111,3 +111,13 @@
     .pg-picker.picker { grid-template-columns: repeat(5, 1fr); } }
 .pg-picker-go { margin: 18px 0 34px !important; }
 .pg-picker-go a { color: #fff !important; }
+
+/* city and service pages: routes we have moved, and numbered steps */
+.pg-routes { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.pg-routes li { padding: 9px 16px; border: 1px solid #ffd9b5; border-radius: 12px; background: #fff; color: var(--hl-ink); font-size: 16px; }
+.pg-routes span { color: #b84900; }
+.pg-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pg-steps { max-width: 48em; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.pg-steps li { position: relative; padding: 16px 0 16px 58px; border-top: 1px solid var(--hl-line); counter-increment: step; }
+.pg-steps li::before { content: counter(step); position: absolute; left: 0; top: 14px; width: 36px; height: 36px; border-radius: 50%; background: var(--hl-ink); color: #fff; font: 800 16px/36px var(--hl-display); text-align: center; }
+.pg-steps b { color: var(--hl-ink); }

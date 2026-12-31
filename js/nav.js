@@ -1,3 +1,15 @@
+/* Which ad or link brought the visitor, whatever page they land on. The forms read
+   it later in the visit (leadSource in js/booking/config.js, and quote.html). */
+(function () {
+  try {
+    var p = new URLSearchParams(location.search), src = {};
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "gclid", "oppref"].forEach(function (k) {
+      if (p.get(k)) src[k] = p.get(k);
+    });
+    if (Object.keys(src).length) sessionStorage.setItem("hq_src", JSON.stringify(src));
+  } catch (e) {}
+})();
+
 /*
  * Site header: mobile menu panel, Moves / Service Areas dropdowns, and the
  * shadow once the page scrolls. Desktop dropdowns also open on hover (CSS);
